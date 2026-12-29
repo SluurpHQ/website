@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "heading",
+  "title": "Heading",
+  "dependencies": [
+    "cn@^0.4.0"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/heading.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\ntype Level = 1 | 2 | 3 | 4 | 5 | 6\n\n/** A page's title. `level` is what it is to a screen reader; its size stays the same. */\nfunction Heading({ level = 1, className, ...props }: React.ComponentProps<\"h1\"> & { level?: Level }) {\n  const Tag = `h${level}` as const\n  return <Tag data-slot=\"heading\" className={cn(\"text-xl/8 font-semibold tracking-tight\", className)} {...props} />\n}\n\n/** A section's title. */\nfunction Subheading({ level = 2, className, ...props }: React.ComponentProps<\"h2\"> & { level?: Level }) {\n  const Tag = `h${level}` as const\n  return <Tag data-slot=\"subheading\" className={cn(\"text-sm/6 font-semibold\", className)} {...props} />\n}\n\nexport { Heading, Subheading }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/heading.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

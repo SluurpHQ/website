@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pdf",
+  "title": "Pdf",
+  "dependencies": [
+    "pdfmake@0.3"
+  ],
+  "files": [
+    {
+      "path": "lib/pdf.ts",
+      "content": "/**\n * PDFs made in the browser, with pdfmake.\n *\n *     const { pdfmake, fileName } = await import(\"@/lib/pdf\");\n *     const pdf = await pdfmake();\n *     pdf.createPdf({ content: [\"Hello\", { qr: \"https://example.com\", fit: 96 }] })\n *        .download(fileName(\"Invoice 2026-0001\"));\n *\n * Imported when a page first makes a PDF, so its 2 MB (pdfmake and its Roboto) are a chunk of their own. A file made\n * this way is the same from every browser, which the print dialog is not. The document definition is pdfmake's own:\n * https://pdfmake.github.io/docs/0.3/ — its output methods (`download`, `getBlob`, …) return promises.\n */\n\nlet loading: Promise<any> | null = null\n\n/** The font files pdfmake has, by name, base64: `Roboto-Regular.ttf` and the rest. */\nexport const fontFiles: Record<string, string> = {}\n\n/** pdfmake with its fonts, loaded once. */\nexport function pdfmake(): Promise<any> {\n  loading ??= (async () => {\n    const [made, fonts] = await Promise.all([import(\"pdfmake/build/pdfmake\"), import(\"pdfmake/build/vfs_fonts\")])\n    const pdf = (made as any).default ?? made\n    const vfs = (fonts as any).default ?? fonts\n    Object.assign(fontFiles, vfs)\n    pdf.addVirtualFileSystem(vfs)\n    return pdf\n  })()\n  return loading\n}\n\n/**\n * A font of the app's own, from a URL: `await addFont(\"Inter\", { normal: \"/fonts/Inter.ttf\", bold:\n * \"/fonts/Inter-Bold.ttf\" })`, then `defaultStyle: { font: \"Inter\" }`. Roboto stays.\n */\nexport async function addFont(name: string, faces: { normal: string; bold?: string; italics?: string; bolditalics?: string }) {\n  const pdf = await pdfmake()\n  const files: Record<string, string> = {}\n  const family: Record<string, string> = {}\n  for (const [face, url] of Object.entries(faces)) {\n    if (!url) continue\n    const bytes = new Uint8Array(await (await fetch(url)).arrayBuffer())\n    let binary = \"\"\n    for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000))\n    const file = `${name}-${face}.ttf`\n    files[file] = btoa(binary)\n    family[face] = file\n  }\n  pdf.addVirtualFileSystem(files)\n  pdf.fonts = { ...(pdf.fonts ?? {}), [name]: { normal: family.normal, bold: family.bold ?? family.normal, italics: family.italics ?? family.normal, bolditalics: family.bolditalics ?? family.bold ?? family.normal } }\n}\n\n/** A title as a file name any system accepts: `Invoice 2026/01` → `Invoice 2026-01.pdf`. */\nexport function fileName(title: string) {\n  return `${title.replace(/[\\\\/:*?\"<>|]+/g, \"-\").trim() || \"document\"}.pdf`\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

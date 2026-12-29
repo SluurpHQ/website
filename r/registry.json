@@ -1,0 +1,1910 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "sluurp",
+  "homepage": "https://sluurp.org",
+  "items": [
+    {
+      "name": "agent-ask-field",
+      "type": "registry:component",
+      "title": "Agent ask field",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/tip",
+        "@sluurp/use-controllable",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/agent-ask-field.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/agent-ask-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-chat",
+      "type": "registry:component",
+      "title": "Agent chat",
+      "dependencies": [
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/agent-sidebar",
+        "@sluurp/chat-panel",
+        "@sluurp/tip",
+        "alert-dialog",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/agent-chat.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/agent-chat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-sidebar",
+      "type": "registry:component",
+      "title": "Agent sidebar",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/tip",
+        "button",
+        "dropdown-menu",
+        "sheet"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/agent-sidebar.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/agent-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-tool-steps",
+      "type": "registry:component",
+      "title": "Agent tool steps",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/code-view",
+        "@sluurp/tip"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/agent-tool-steps.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/agent-tool-steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "app-header",
+      "type": "registry:component",
+      "title": "App header",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/band",
+        "@sluurp/dots-separator",
+        "breadcrumb"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/app-header.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/app-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "auth-card",
+      "type": "registry:component",
+      "title": "Auth card",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/flags",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/auth-card.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/auth-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "auto-layout",
+      "type": "registry:component",
+      "title": "Auto layout",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/auto-layout.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/auto-layout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:component",
+      "title": "Autocomplete",
+      "dependencies": [
+        "@base-ui/react@^1.8.0",
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/use-controllable",
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/autocomplete.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/autocomplete.tsx"
+        }
+      ]
+    },
+    {
+      "name": "changelog",
+      "type": "registry:component",
+      "title": "Changelog",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/changelog.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/changelog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-3d",
+      "type": "registry:component",
+      "title": "Chart 3d",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/chart-plot",
+        "@sluurp/chart-svg"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/chart-3d.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/chart-3d.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-basic",
+      "type": "registry:component",
+      "title": "Chart basic",
+      "dependencies": [
+        "cn@^0.4.0",
+        "recharts@3.8.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/chart-plot",
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/chart-basic.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/chart-basic.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-field",
+      "type": "registry:component",
+      "title": "Chart field",
+      "dependencies": [
+        "d3-contour@4"
+      ],
+      "registryDependencies": [
+        "@sluurp/chart-plot",
+        "@sluurp/chart-svg",
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/chart-field.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/chart-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-hierarchy",
+      "type": "registry:component",
+      "title": "Chart hierarchy",
+      "dependencies": [
+        "cn@^0.4.0",
+        "recharts@3.8.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/chart-plot",
+        "@sluurp/chart-svg",
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/chart-hierarchy.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/chart-hierarchy.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-map",
+      "type": "registry:component",
+      "title": "Chart map",
+      "dependencies": [
+        "cn@^0.4.0",
+        "d3-geo@3",
+        "topojson-client@3",
+        "world-atlas@2"
+      ],
+      "registryDependencies": [
+        "@sluurp/chart-plot",
+        "@sluurp/chart-svg"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/chart-map.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/chart-map.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-plot",
+      "type": "registry:component",
+      "title": "Chart plot",
+      "dependencies": [
+        "cn@^0.4.0",
+        "recharts@3.8.0"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/chart-plot.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/chart-plot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-svg",
+      "type": "registry:component",
+      "title": "Chart svg",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "chart"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/chart-svg.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/chart-svg.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-panel",
+      "type": "registry:component",
+      "title": "Chat panel",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/agent-tool-steps",
+        "@sluurp/markdown",
+        "@sluurp/time-ago",
+        "@sluurp/tip",
+        "button",
+        "dropdown-menu",
+        "input-group",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/chat-panel.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/chat-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-view",
+      "type": "registry:component",
+      "title": "Code view",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/code-view.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/code-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:component",
+      "title": "Color picker",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/use-controllable",
+        "input",
+        "popover",
+        "slider"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/color-picker.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/color-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "complete-input",
+      "type": "registry:component",
+      "title": "Complete input",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "input"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/complete-input.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/complete-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "composer",
+      "type": "registry:component",
+      "title": "Composer",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/emoji-picker",
+        "@sluurp/tip",
+        "@sluurp/use-controllable",
+        "button",
+        "dropdown-menu",
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/composer.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/composer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:component",
+      "title": "Date picker",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0",
+        "react-day-picker@^10.0.2"
+      ],
+      "registryDependencies": [
+        "@sluurp/use-controllable",
+        "@sluurp/words",
+        "button",
+        "calendar",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/date-picker.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "description-list",
+      "type": "registry:component",
+      "title": "Description list",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/description-list.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/description-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dots-separator",
+      "type": "registry:component",
+      "title": "Dots separator",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/dots-separator.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/dots-separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "emoji-picker",
+      "type": "registry:component",
+      "title": "Emoji picker",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/emoji-data",
+        "@sluurp/words",
+        "popover",
+        "skeleton"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/emoji-picker.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/emoji-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "error-card",
+      "type": "registry:component",
+      "title": "Error card",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/error-card.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/error-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fact",
+      "type": "registry:component",
+      "title": "Fact",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/fact.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/fact.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feed",
+      "type": "registry:component",
+      "title": "Feed",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/feed.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/feed.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-tabs",
+      "type": "registry:component",
+      "title": "File tabs",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/scroll-row"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/file-tabs.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/file-tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flow",
+      "type": "registry:component",
+      "title": "Flow",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/flow.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/flow.tsx"
+        }
+      ]
+    },
+    {
+      "name": "form-dialog",
+      "type": "registry:component",
+      "title": "Form dialog",
+      "registryDependencies": [
+        "button",
+        "dialog"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/form-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/form-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:component",
+      "title": "Form",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "field"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/form.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "heading",
+      "type": "registry:component",
+      "title": "Heading",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/heading.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/heading.tsx"
+        }
+      ]
+    },
+    {
+      "name": "illustration",
+      "type": "registry:component",
+      "title": "Illustration",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/illustration-lib"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/illustration.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/illustration.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image",
+      "type": "registry:component",
+      "title": "Image",
+      "dependencies": [
+        "@sluurp/client",
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/image.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/image.tsx"
+        }
+      ]
+    },
+    {
+      "name": "infinite-canvas",
+      "type": "registry:component",
+      "title": "Infinite canvas",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/zoom-bar"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/infinite-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/infinite-canvas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "layouts",
+      "type": "registry:component",
+      "title": "Layouts",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "sheet"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/layouts.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/layouts.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lightbox",
+      "type": "registry:component",
+      "title": "Lightbox",
+      "dependencies": [
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/lightbox.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/lightbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "link-card",
+      "type": "registry:component",
+      "title": "Link card",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/link-card.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/link-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "liquid-glass",
+      "type": "registry:component",
+      "title": "Liquid glass",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/liquid-glass-fluid",
+        "@sluurp/liquid-glass-gl"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/liquid-glass.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/liquid-glass.tsx"
+        }
+      ]
+    },
+    {
+      "name": "markdown",
+      "type": "registry:component",
+      "title": "Markdown",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/markdown.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/markdown.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marketing",
+      "type": "registry:component",
+      "title": "Marketing",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/marketing.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/marketing.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:component",
+      "title": "Marquee",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/marquee.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "month-switcher",
+      "type": "registry:component",
+      "title": "Month switcher",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/month-switcher.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/month-switcher.tsx"
+        }
+      ]
+    },
+    {
+      "name": "motion-scenes",
+      "type": "registry:component",
+      "title": "Motion scenes",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/tween"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/motion-scenes.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/motion-scenes.tsx"
+        }
+      ]
+    },
+    {
+      "name": "notification-bell",
+      "type": "registry:component",
+      "title": "Notification bell",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/time-ago",
+        "@sluurp/words",
+        "button",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/notification-bell.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/notification-bell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "notification-stack",
+      "type": "registry:component",
+      "title": "Notification stack",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/use-controllable",
+        "@sluurp/words",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/notification-stack.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/notification-stack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:component",
+      "title": "Number input",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/use-controllable"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/number-input.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/number-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pager",
+      "type": "registry:component",
+      "title": "Pager",
+      "registryDependencies": [
+        "pagination"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/pager.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/pager.tsx"
+        }
+      ]
+    },
+    {
+      "name": "palette-editor",
+      "type": "registry:component",
+      "title": "Palette editor",
+      "dependencies": [
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/palettes",
+        "@sluurp/tip",
+        "@sluurp/words",
+        "button",
+        "input",
+        "slider"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/palette-editor.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/palette-editor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pane-edge",
+      "type": "registry:component",
+      "title": "Pane edge",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/pane-edge.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/pane-edge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "picture-picker",
+      "type": "registry:component",
+      "title": "Picture picker",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/image-lib",
+        "@sluurp/words",
+        "button",
+        "dialog",
+        "slider"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/picture-picker.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/picture-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pull-to-refresh",
+      "type": "registry:component",
+      "title": "Pull to refresh",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/pull-to-refresh.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/pull-to-refresh.tsx"
+        }
+      ]
+    },
+    {
+      "name": "qr-code",
+      "type": "registry:component",
+      "title": "Qr code",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/qr-code.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/qr-code.tsx"
+        }
+      ]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:component",
+      "title": "Questionnaire",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/use-controllable",
+        "@sluurp/words",
+        "button",
+        "input",
+        "kbd",
+        "progress"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/questionnaire.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/questionnaire.tsx"
+        }
+      ]
+    },
+    {
+      "name": "recipes",
+      "type": "registry:component",
+      "title": "Recipes",
+      "registryDependencies": [
+        "@sluurp/auto-layout",
+        "@sluurp/flow",
+        "@sluurp/marketing",
+        "@sluurp/styles",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/recipes.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/recipes.tsx"
+        }
+      ]
+    },
+    {
+      "name": "records",
+      "type": "registry:component",
+      "title": "Records",
+      "dependencies": [
+        "@sluurp/react"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/records.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/records.tsx"
+        }
+      ]
+    },
+    {
+      "name": "review-panel",
+      "type": "registry:component",
+      "title": "Review panel",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/scroll-row",
+        "@sluurp/tip",
+        "@sluurp/use-controllable",
+        "button",
+        "skeleton"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/review-panel.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/review-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scheduler",
+      "type": "registry:component",
+      "title": "Scheduler",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/use-controllable",
+        "slider"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/scheduler.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/scheduler.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-reveal",
+      "type": "registry:component",
+      "title": "Scroll reveal",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/scroll-reveal.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/scroll-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-row",
+      "type": "registry:component",
+      "title": "Scroll row",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/scroll-row.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/scroll-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scrub-slider",
+      "type": "registry:component",
+      "title": "Scrub slider",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/use-controllable"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/scrub-slider.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/scrub-slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "search-input",
+      "type": "registry:component",
+      "title": "Search input",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/search-input.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/search-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings",
+      "type": "registry:component",
+      "title": "Settings",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/settings.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/settings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shop",
+      "type": "registry:component",
+      "title": "Shop",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/use-controllable",
+        "button",
+        "checkbox",
+        "sheet"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/shop.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/shop.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-resizer",
+      "type": "registry:component",
+      "title": "Sidebar resizer",
+      "dependencies": [
+        "@sluurp/react",
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/remembered",
+        "@sluurp/tip",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/sidebar-resizer.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/sidebar-resizer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "smart-table",
+      "type": "registry:component",
+      "title": "Smart table",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/pager",
+        "@sluurp/table-layout",
+        "@sluurp/use-controllable",
+        "@sluurp/words",
+        "button",
+        "checkbox",
+        "dropdown-menu",
+        "input",
+        "popover",
+        "select",
+        "table"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/smart-table.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/smart-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spreadsheet",
+      "type": "registry:component",
+      "title": "Spreadsheet",
+      "dependencies": [
+        "@sluurp/react",
+        "@sluurp/twist",
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/sheet",
+        "button",
+        "context-menu",
+        "dialog",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/spreadsheet.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/spreadsheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stacked-list",
+      "type": "registry:component",
+      "title": "Stacked list",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/stacked-list.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/stacked-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat",
+      "type": "registry:component",
+      "title": "Stat",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "badge",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/stat.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/stat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "steps",
+      "type": "registry:component",
+      "title": "Steps",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/steps.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "swipe-row",
+      "type": "registry:component",
+      "title": "Swipe row",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/swipe-row.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/swipe-row.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tab-bar",
+      "type": "registry:component",
+      "title": "Tab bar",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/words"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/tab-bar.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/tab-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:component",
+      "title": "Tag input",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/use-controllable"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/tag-input.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/tag-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text",
+      "type": "registry:component",
+      "title": "Text",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/text.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-picker",
+      "type": "registry:component",
+      "title": "Theme picker",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/theme",
+        "@sluurp/tip",
+        "@sluurp/words",
+        "button",
+        "dropdown-menu",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/theme-picker.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/theme-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "time-ago",
+      "type": "registry:component",
+      "title": "Time ago",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/time-ago.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/time-ago.tsx"
+        }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:component",
+      "title": "Time picker",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/use-controllable",
+        "@sluurp/words",
+        "button",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/time-picker.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/time-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "timeline-steps",
+      "type": "registry:component",
+      "title": "Timeline steps",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/timeline-steps.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/timeline-steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "timeline-view",
+      "type": "registry:component",
+      "title": "Timeline view",
+      "dependencies": [
+        "@sluurp/react",
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/tween",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/timeline-view.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/timeline-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tip",
+      "type": "registry:component",
+      "title": "Tip",
+      "registryDependencies": [
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/tip.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/tip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toolbar-card",
+      "type": "registry:component",
+      "title": "Toolbar card",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/toolbar-card.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/toolbar-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "translate-mode",
+      "type": "registry:component",
+      "title": "Translate mode",
+      "dependencies": [
+        "@sluurp/client",
+        "@sluurp/react",
+        "@sluurp/twist",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/tip",
+        "alert-dialog",
+        "badge",
+        "button",
+        "input",
+        "select",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/translate-mode.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/translate-mode.tsx"
+        }
+      ]
+    },
+    {
+      "name": "typeset",
+      "type": "registry:file",
+      "title": "Typeset",
+      "dependencies": [
+        "@fontsource-variable/geist-mono@^5.3.0",
+        "@fontsource-variable/source-serif-4@^5.3.0",
+        "@fontsource-variable/space-grotesk@^5.3.0"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/typeset.css",
+          "type": "registry:file",
+          "target": "components/sluurp/typeset.css"
+        }
+      ]
+    },
+    {
+      "name": "views",
+      "type": "registry:component",
+      "title": "Views",
+      "dependencies": [
+        "@sluurp/client",
+        "@sluurp/react",
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/date-picker",
+        "alert-dialog",
+        "button",
+        "input",
+        "select",
+        "skeleton",
+        "switch",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/views.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/views.tsx"
+        }
+      ]
+    },
+    {
+      "name": "water-droplet",
+      "type": "registry:component",
+      "title": "Water droplet",
+      "dependencies": [
+        "cn@^0.4.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/liquid-glass",
+        "@sluurp/liquid-glass-fluid"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/water-droplet.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/water-droplet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "zoom-bar",
+      "type": "registry:component",
+      "title": "Zoom bar",
+      "dependencies": [
+        "cn@^0.4.0",
+        "lucide-react@^1.52.0"
+      ],
+      "registryDependencies": [
+        "@sluurp/tip",
+        "@sluurp/use-controllable",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "components/sluurp/zoom-bar.tsx",
+          "type": "registry:component",
+          "target": "components/sluurp/zoom-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "band",
+      "type": "registry:lib",
+      "title": "Band",
+      "files": [
+        {
+          "path": "lib/band.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "bytes",
+      "type": "registry:lib",
+      "title": "Bytes",
+      "files": [
+        {
+          "path": "lib/bytes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "emoji-data",
+      "type": "registry:lib",
+      "title": "Emoji data",
+      "files": [
+        {
+          "path": "lib/emoji-data.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "flags",
+      "type": "registry:lib",
+      "title": "Flags",
+      "files": [
+        {
+          "path": "lib/flags.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "illustration-lib",
+      "type": "registry:lib",
+      "title": "Illustration lib",
+      "files": [
+        {
+          "path": "lib/illustration.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "image-lib",
+      "type": "registry:lib",
+      "title": "Image lib",
+      "files": [
+        {
+          "path": "lib/image.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "liquid-glass-fluid",
+      "type": "registry:lib",
+      "title": "Liquid glass fluid",
+      "files": [
+        {
+          "path": "lib/liquid-glass-fluid.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "liquid-glass-gl",
+      "type": "registry:lib",
+      "title": "Liquid glass gl",
+      "files": [
+        {
+          "path": "lib/liquid-glass-gl.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "palettes",
+      "type": "registry:lib",
+      "title": "Palettes",
+      "files": [
+        {
+          "path": "lib/palettes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "pdf",
+      "type": "registry:lib",
+      "title": "Pdf",
+      "dependencies": [
+        "pdfmake@0.3"
+      ],
+      "files": [
+        {
+          "path": "lib/pdf.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "remembered",
+      "type": "registry:lib",
+      "title": "Remembered",
+      "dependencies": [
+        "@sluurp/twist"
+      ],
+      "files": [
+        {
+          "path": "lib/remembered.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sheet-store",
+      "type": "registry:lib",
+      "title": "Sheet store",
+      "dependencies": [
+        "@sluurp/client"
+      ],
+      "registryDependencies": [
+        "@sluurp/sheet"
+      ],
+      "files": [
+        {
+          "path": "lib/sheet-store.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:lib",
+      "title": "Sheet",
+      "dependencies": [
+        "@sluurp/twist"
+      ],
+      "files": [
+        {
+          "path": "lib/sheet.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "styles",
+      "type": "registry:lib",
+      "title": "Styles",
+      "registryDependencies": [
+        "@sluurp/theme"
+      ],
+      "files": [
+        {
+          "path": "lib/styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "table-layout",
+      "type": "registry:lib",
+      "title": "Table layout",
+      "files": [
+        {
+          "path": "lib/table-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "registry:lib",
+      "title": "Theme",
+      "dependencies": [
+        "@sluurp/twist"
+      ],
+      "registryDependencies": [
+        "@sluurp/palettes"
+      ],
+      "files": [
+        {
+          "path": "lib/theme.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tween",
+      "type": "registry:lib",
+      "title": "Tween",
+      "dependencies": [
+        "@sluurp/twist"
+      ],
+      "files": [
+        {
+          "path": "lib/tween.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "words",
+      "type": "registry:lib",
+      "title": "Words",
+      "files": [
+        {
+          "path": "lib/words.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-controllable",
+      "type": "registry:hook",
+      "title": "Use controllable",
+      "files": [
+        {
+          "path": "hooks/use-controllable.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-load",
+      "type": "registry:hook",
+      "title": "Use load",
+      "files": [
+        {
+          "path": "hooks/use-load.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-reorder",
+      "type": "registry:hook",
+      "title": "Use reorder",
+      "files": [
+        {
+          "path": "hooks/use-reorder.ts",
+          "type": "registry:hook"
+        }
+      ]
+    }
+  ]
+}

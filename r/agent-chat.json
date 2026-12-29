@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-chat",
+  "title": "Agent chat",
+  "dependencies": [
+    "lucide-react@^1.52.0"
+  ],
+  "registryDependencies": [
+    "@sluurp/agent-sidebar",
+    "@sluurp/chat-panel",
+    "@sluurp/tip",
+    "alert-dialog",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/agent-chat.tsx",
+      "content": "import * as React from \"react\"\nimport { RotateCcwIcon } from \"lucide-react\"\n\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogTitle,\n} from \"@/components/ui/alert-dialog\"\nimport { Button } from \"@/components/ui/button\"\nimport { AgentSidebar, type MenuEntry } from \"@/components/sluurp/agent-sidebar\"\nimport { ChatPanel } from \"@/components/sluurp/chat-panel\"\nimport { Tip } from \"@/components/sluurp/tip\"\n\ntype ChatPanelProps = React.ComponentProps<typeof ChatPanel>\n\n/** Start again: asks first, off while there is nothing to lose. */\nfunction StartAgain({ label, onClear, any }: { label: string; onClear: () => void; any: boolean }) {\n  const [asking, setAsking] = React.useState(false)\n  return (\n    <>\n      <Tip label={label}>\n        <Button variant=\"ghost\" size=\"icon-sm\" className=\"text-muted-foreground\" aria-label={label} disabled={!any} onClick={() => setAsking(true)}>\n          <RotateCcwIcon />\n        </Button>\n      </Tip>\n      <AlertDialog open={asking} onOpenChange={setAsking}>\n        <AlertDialogContent>\n          <AlertDialogHeader>\n            <AlertDialogTitle>Start a new conversation?</AlertDialogTitle>\n            <AlertDialogDescription>This clears the whole conversation. You can't undo this.</AlertDialogDescription>\n          </AlertDialogHeader>\n          <AlertDialogFooter>\n            <AlertDialogCancel>Cancel</AlertDialogCancel>\n            <AlertDialogAction variant=\"destructive\" onClick={() => (setAsking(false), onClear())}>\n              {label}\n            </AlertDialogAction>\n          </AlertDialogFooter>\n        </AlertDialogContent>\n      </AlertDialog>\n    </>\n  )\n}\n\n/**\n * A conversation with an assistant in its sidebar (a sheet on a phone), with Start again in its head; without\n * `open`, the conversation alone, where it is put.\n */\nfunction AgentChat({\n  open,\n  onOpenChange,\n  placement,\n  storageKey,\n  wideFrom,\n  closeLabel,\n  tools,\n  menu,\n  ...chat\n}: ChatPanelProps & {\n  open?: boolean\n  onOpenChange?: (open: boolean) => void\n  placement?: \"fixed\" | \"inline\"\n  storageKey?: string\n  wideFrom?: number\n  closeLabel?: string\n  tools?: React.ReactNode\n  menu?: MenuEntry[]\n}) {\n  if (open === undefined) return <ChatPanel {...chat} />\n  return (\n    <AgentSidebar\n      open={open}\n      onOpenChange={(next) => onOpenChange?.(next)}\n      placement={placement}\n      storageKey={storageKey}\n      wideFrom={wideFrom}\n      closeLabel={closeLabel}\n      title={chat.title}\n      subtitle={chat.subtitle}\n      mark={chat.mark}\n      menu={menu}\n      tools={\n        <>\n          {tools}\n          {chat.onClear && <StartAgain label={chat.words?.clear ?? \"Start again\"} onClear={chat.onClear} any={chat.turns.length > 0} />}\n        </>\n      }\n    >\n      <ChatPanel {...chat} head={false} />\n    </AgentSidebar>\n  )\n}\n\nexport { AgentChat }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/agent-chat.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

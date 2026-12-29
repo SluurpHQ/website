@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lightbox",
+  "title": "Lightbox",
+  "dependencies": [
+    "lucide-react@^1.52.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "dialog"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/lightbox.tsx",
+      "content": "import * as React from \"react\"\nimport { ChevronLeftIcon, ChevronRightIcon } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Dialog, DialogContent, DialogHeader, DialogTitle } from \"@/components/ui/dialog\"\n\ntype LightboxItem = { src: string; alt?: string; caption?: string }\n\n/** Pictures one at a time in a dialog: arrows, the arrow keys, or a swipe to move between them. */\nfunction Lightbox({\n  items,\n  start = 0,\n  open,\n  defaultOpen = true,\n  onOpenChange,\n  previousLabel = \"Previous\",\n  nextLabel = \"Next\",\n}: {\n  items: LightboxItem[]\n  start?: number\n  open?: boolean\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n  previousLabel?: string\n  nextLabel?: string\n}) {\n  const [at, setAt] = React.useState(() => Math.min(Math.max(start, 0), items.length - 1))\n  const x0 = React.useRef(0)\n  const step = (by: number) => setAt((now) => (now + by + items.length) % items.length)\n  const count = `${at + 1} / ${items.length}`\n  const item = items[at]\n  return (\n    <Dialog open={open} defaultOpen={open === undefined ? defaultOpen : undefined} onOpenChange={onOpenChange}>\n      <DialogContent className=\"sm:max-w-4xl\">\n        <DialogHeader>\n          <DialogTitle>{item?.caption || count}</DialogTitle>\n        </DialogHeader>\n        <div\n          className=\"grid gap-2 outline-none\"\n          tabIndex={0}\n          onKeyDown={(e) => {\n            if (e.key === \"ArrowRight\") step(1)\n            if (e.key === \"ArrowLeft\") step(-1)\n          }}\n          onTouchStart={(e) => (x0.current = e.touches[0]!.clientX)}\n          onTouchEnd={(e) => {\n            const dx = e.changedTouches[0]!.clientX - x0.current\n            if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1)\n          }}\n        >\n          <img src={item?.src} alt={item?.alt ?? item?.caption ?? \"\"} className=\"max-h-[70vh] w-full rounded-lg object-contain\" />\n          {items.length > 1 && (\n            <div className=\"flex items-center justify-between\">\n              <Button variant=\"ghost\" size=\"icon\" aria-label={previousLabel} onClick={() => step(-1)}>\n                <ChevronLeftIcon />\n              </Button>\n              <span className=\"text-xs text-muted-foreground tabular-nums\">{count}</span>\n              <Button variant=\"ghost\" size=\"icon\" aria-label={nextLabel} onClick={() => step(1)}>\n                <ChevronRightIcon />\n              </Button>\n            </div>\n          )}\n        </div>\n      </DialogContent>\n    </Dialog>\n  )\n}\n\nexport { Lightbox, type LightboxItem }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/lightbox.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

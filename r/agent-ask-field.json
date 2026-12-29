@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-ask-field",
+  "title": "Agent ask field",
+  "dependencies": [
+    "cn@^0.4.0",
+    "lucide-react@^1.52.0"
+  ],
+  "registryDependencies": [
+    "@sluurp/tip",
+    "@sluurp/use-controllable",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/agent-ask-field.tsx",
+      "content": "import * as React from \"react\"\nimport { SendIcon, SparklesIcon } from \"lucide-react\"\nimport { cn } from \"cn\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Tip } from \"@/components/sluurp/tip\"\nimport { useControllable } from \"@/hooks/use-controllable\"\n\n/**\n * A floating field to ask an assistant, a pill at the bottom of a page: Enter asks; its mark opens the conversation,\n * as does \"3 asked\" in place of the send button when nothing is typed.\n */\nfunction AgentAskField({\n  value,\n  defaultValue = \"\",\n  onValueChange,\n  placeholder = \"Ask AI\",\n  label = \"Ask AI\",\n  onAsk,\n  onOpen,\n  openLabel = \"Open the conversation\",\n  count = 0,\n  openCountLabel = (n) => `${n} asked`,\n  sendLabel = \"Send\",\n  mark,\n  spellCheck = true,\n  className,\n}: {\n  value?: string\n  defaultValue?: string\n  onValueChange?: (text: string) => void\n  placeholder?: string\n  label?: string\n  onAsk: (text: string) => void\n  onOpen?: () => void\n  openLabel?: string\n  /** How many questions were asked already. */\n  count?: number\n  openCountLabel?: (n: number) => string\n  sendLabel?: string\n  mark?: React.ReactNode\n  /** The browser's spelling check: off when asking about code or names it would mark. */\n  spellCheck?: boolean\n  className?: string\n}) {\n  const [text, setText] = useControllable(value, defaultValue, onValueChange)\n  const send = () => text.trim() && onAsk(text.trim())\n  return (\n    <div\n      data-slot=\"agent-ask-field\"\n      className={cn(\n        \"mx-auto flex w-full max-w-xl items-center gap-2 rounded-full border-2 border-primary/45 bg-background/95 py-1.5 pr-1.5 pl-4 shadow-[0_10px_30px_-8px_rgb(0_0_0/0.35)] backdrop-blur\",\n        className,\n      )}\n    >\n      <Tip label={openLabel}>\n        <button type=\"button\" aria-label={openLabel} className=\"-ml-1.5 flex size-7 shrink-0 items-center justify-center rounded-full text-primary transition-colors hover:bg-primary/10\" onClick={onOpen}>\n          {mark ?? <SparklesIcon className=\"size-4\" />}\n        </button>\n      </Tip>\n      <input\n        type=\"text\"\n        spellCheck={spellCheck}\n        className=\"min-w-0 flex-1 bg-transparent py-1.5 text-sm outline-none placeholder:text-muted-foreground\"\n        placeholder={placeholder}\n        aria-label={label}\n        value={text}\n        onChange={(e) => setText(e.target.value)}\n        onKeyDown={(e) => {\n          if (e.key === \"Enter\" && !e.nativeEvent.isComposing) {\n            e.preventDefault()\n            send()\n          }\n        }}\n      />\n      {count > 0 && !text.trim() && onOpen ? (\n        <Button variant=\"ghost\" size=\"sm\" className=\"rounded-full\" onClick={onOpen}>\n          {openCountLabel(count)}\n        </Button>\n      ) : (\n        <Button size=\"icon\" className=\"size-8 rounded-full\" aria-label={sendLabel} disabled={!text.trim()} onClick={send}>\n          <SendIcon />\n        </Button>\n      )}\n    </div>\n  )\n}\n\nexport { AgentAskField }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/agent-ask-field.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

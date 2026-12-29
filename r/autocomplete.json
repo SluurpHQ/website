@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "autocomplete",
+  "title": "Autocomplete",
+  "dependencies": [
+    "@base-ui/react@^1.8.0",
+    "cn@^0.4.0",
+    "lucide-react@^1.52.0"
+  ],
+  "registryDependencies": [
+    "@sluurp/use-controllable",
+    "input-group"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/autocomplete.tsx",
+      "content": "import * as React from \"react\"\nimport { Autocomplete as AutocompletePrimitive } from \"@base-ui/react/autocomplete\"\nimport { ChevronDownIcon } from \"lucide-react\"\nimport { cn } from \"cn\"\n\nimport { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from \"@/components/ui/input-group\"\nimport { useControllable } from \"@/hooks/use-controllable\"\n\n/**\n * Free text with suggestions under it: those like what is typed (or what `suggestions` gives for it), every one from\n * the chevron. A mark before each (`markOf`, a swatch) and a quieter note after (`noteOf`, where it is from).\n */\nfunction Autocomplete({\n  value,\n  defaultValue = \"\",\n  onValueChange,\n  suggestions = [],\n  markOf,\n  noteOf,\n  placeholder,\n  id,\n  className,\n  \"aria-label\": ariaLabel,\n}: {\n  value?: string\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n  suggestions?: string[] | ((typed: string) => string[])\n  markOf?: (suggestion: string) => React.ReactNode\n  noteOf?: (suggestion: string) => React.ReactNode\n  placeholder?: string\n  id?: string\n  className?: string\n  \"aria-label\"?: string\n}) {\n  const [text, setText] = useControllable(value, defaultValue, onValueChange)\n  const computed = typeof suggestions === \"function\"\n  const items = (computed ? suggestions(text.trim().toLowerCase()) : suggestions).slice(0, 50)\n  return (\n    <AutocompletePrimitive.Root items={items} value={text} onValueChange={(v) => setText(v)} filter={computed ? null : undefined} openOnInputClick>\n      <InputGroup className={className}>\n        <AutocompletePrimitive.Input id={id} aria-label={ariaLabel} placeholder={placeholder} render={<InputGroupInput />} />\n        {items.length > 0 && (\n          <InputGroupAddon align=\"inline-end\">\n            <InputGroupButton size=\"icon-xs\" variant=\"ghost\" aria-label={placeholder || \"Suggestions\"} render={<AutocompletePrimitive.Trigger />}>\n              <ChevronDownIcon className=\"text-muted-foreground\" />\n            </InputGroupButton>\n          </InputGroupAddon>\n        )}\n      </InputGroup>\n      <AutocompletePrimitive.Portal>\n        <AutocompletePrimitive.Positioner sideOffset={6} align=\"start\" className=\"isolate z-50\">\n          <AutocompletePrimitive.Popup\n            data-slot=\"autocomplete-content\"\n            className=\"max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-empty:hidden data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95\"\n          >\n            <AutocompletePrimitive.List className=\"max-h-64 scroll-py-1 overflow-y-auto overscroll-contain p-1\">\n              {(item: string) => (\n                <AutocompletePrimitive.Item\n                  key={item}\n                  value={item}\n                  className=\"flex h-7 cursor-default items-center gap-2 rounded-md px-1.5 font-mono text-xs outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground\"\n                >\n                  {markOf?.(item)}\n                  <span className=\"truncate\">{item}</span>\n                  {noteOf && <span className=\"ml-auto shrink-0 pl-2 font-sans text-muted-foreground\">{noteOf(item)}</span>}\n                </AutocompletePrimitive.Item>\n              )}\n            </AutocompletePrimitive.List>\n          </AutocompletePrimitive.Popup>\n        </AutocompletePrimitive.Positioner>\n      </AutocompletePrimitive.Portal>\n    </AutocompletePrimitive.Root>\n  )\n}\n\nexport { Autocomplete }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/autocomplete.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

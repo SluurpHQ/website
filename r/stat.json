@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat",
+  "title": "Stat",
+  "dependencies": [
+    "cn@^0.4.0"
+  ],
+  "registryDependencies": [
+    "badge",
+    "card"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/stat.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { Card } from \"@/components/ui/card\"\n\n/** A number and what it is, with how it changed: green when up, red when down (read from `change` unless `trend`). */\nfunction Stat({\n  label,\n  value,\n  change,\n  trend,\n  since,\n  className,\n  ...props\n}: React.ComponentProps<\"div\"> & { label?: React.ReactNode; value?: React.ReactNode; change?: React.ReactNode; trend?: \"up\" | \"down\" | \"flat\"; since?: React.ReactNode }) {\n  const said = typeof change === \"string\" ? change.trim() : \"\"\n  const way = trend ?? (said.startsWith(\"-\") ? \"down\" : said.startsWith(\"+\") ? \"up\" : \"flat\")\n  return (\n    <Card data-slot=\"stat\" className={cn(\"gap-2 px-5\", className)} {...props}>\n      <p className=\"text-sm text-muted-foreground\">{label}</p>\n      <p className=\"text-3xl/none font-semibold tracking-tight tabular-nums\">{value}</p>\n      {change !== undefined && (\n        <p className=\"flex flex-wrap items-center gap-1.5 text-xs\">\n          <Badge\n            variant={way === \"down\" ? \"destructive\" : \"secondary\"}\n            className={cn(\"tabular-nums\", way === \"up\" && \"bg-emerald-500/10 text-emerald-700 dark:text-emerald-400\")}\n          >\n            {change}\n          </Badge>\n          {since && <span className=\"text-muted-foreground\">{since}</span>}\n        </p>\n      )}\n    </Card>\n  )\n}\n\n/** Stats side by side, as many to a row as fit. */\nfunction StatGroup({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"stat-group\" className={cn(\"grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-4\", className)} {...props} />\n}\n\nexport { Stat, StatGroup }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/stat.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "month-switcher",
+  "title": "Month switcher",
+  "dependencies": [
+    "cn@^0.4.0",
+    "lucide-react@^1.52.0"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/month-switcher.tsx",
+      "content": "import * as React from \"react\"\nimport { ChevronLeftIcon, ChevronRightIcon } from \"lucide-react\"\nimport { cn } from \"cn\"\n\nimport { Button } from \"@/components/ui/button\"\n\n/** `month` (`YYYY-MM`) moved by `by` months: `2026-01` back one is `2025-12`. */\nexport function moveMonth(month: string, by: number) {\n  const [y, m] = month.split(\"-\").map(Number)\n  const d = new Date(y!, m! - 1 + by, 1)\n  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, \"0\")}`\n}\n\nconst thisMonth = () => {\n  const now = new Date()\n  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, \"0\")}`\n}\n\n/** A month, `YYYY-MM`, between buttons to the one before and after, named in the page's language. */\nfunction MonthSwitcher({\n  value,\n  defaultValue,\n  onValueChange,\n  locale,\n  previousLabel = \"Previous month\",\n  nextLabel = \"Next month\",\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"defaultValue\"> & {\n  value?: string\n  defaultValue?: string\n  onValueChange?: (month: string) => void\n  locale?: string\n  previousLabel?: string\n  nextLabel?: string\n}) {\n  const [own, setOwn] = React.useState(defaultValue ?? thisMonth)\n  const month = value ?? own\n  const [y, m] = month.split(\"-\").map(Number)\n  const lang = locale ?? (typeof document === \"undefined\" ? \"en\" : document.documentElement.lang || \"en\")\n  const name = new Intl.DateTimeFormat(lang, { month: \"long\", year: \"numeric\" }).format(new Date(y!, m! - 1, 1))\n  const go = (by: number) => {\n    const next = moveMonth(month, by)\n    if (value === undefined) setOwn(next)\n    onValueChange?.(next)\n  }\n  return (\n    <div data-slot=\"month-switcher\" className={cn(\"inline-flex h-8 items-center rounded-lg border border-input\", className)} {...props}>\n      <Button variant=\"ghost\" size=\"icon-sm\" className=\"rounded-r-none\" aria-label={previousLabel} onClick={() => go(-1)}>\n        <ChevronLeftIcon />\n      </Button>\n      <span className=\"min-w-32 px-1 text-center text-sm font-medium capitalize tabular-nums\" aria-live=\"polite\">\n        {name}\n      </span>\n      <Button variant=\"ghost\" size=\"icon-sm\" className=\"rounded-l-none\" aria-label={nextLabel} onClick={() => go(1)}>\n        <ChevronRightIcon />\n      </Button>\n    </div>\n  )\n}\n\nexport { MonthSwitcher }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/month-switcher.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

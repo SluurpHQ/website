@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "steps",
+  "title": "Steps",
+  "dependencies": [
+    "cn@^0.4.0",
+    "lucide-react@^1.52.0"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/steps.tsx",
+      "content": "import * as React from \"react\"\nimport { CheckIcon } from \"lucide-react\"\nimport { cn } from \"cn\"\n\ntype Step = {\n  name: React.ReactNode\n  description?: React.ReactNode\n  /** Done, the one now, or still to come (the default). */\n  status?: \"done\" | \"current\" | \"upcoming\"\n  /** Where pressing it goes, for a step that can be gone back to. */\n  href?: string\n}\n\n/** Where someone is in a process of steps: across on a wide container, down on a phone. */\nfunction Steps({\n  steps = [],\n  orientation = \"horizontal\",\n  className,\n  ...props\n}: React.ComponentProps<\"nav\"> & { steps?: Step[]; orientation?: \"horizontal\" | \"vertical\" }) {\n  const across = orientation === \"horizontal\"\n  return (\n    <nav aria-label=\"Progress\" data-slot=\"steps\" className={cn(\"@container\", className)} {...props}>\n      <ol className={cn(\"grid gap-4\", across && \"@2xl:flex @2xl:gap-0\")}>\n        {steps.map((step, i) => {\n          const status = step.status ?? \"upcoming\"\n          const body = (\n            <span className=\"flex items-center gap-3\">\n              <span\n                className={cn(\n                  \"flex size-8 shrink-0 items-center justify-center rounded-full border-2 text-sm font-semibold tabular-nums\",\n                  status === \"done\" && \"border-primary bg-primary text-primary-foreground\",\n                  status === \"current\" && \"border-primary text-primary\",\n                  status === \"upcoming\" && \"border-border text-muted-foreground\",\n                )}\n              >\n                {status === \"done\" ? <CheckIcon className=\"size-3.5\" strokeWidth={3} /> : i + 1}\n              </span>\n              <span className=\"grid min-w-0\">\n                <span className={cn(\"text-sm font-medium\", status === \"upcoming\" && \"text-muted-foreground\")}>{step.name}</span>\n                {step.description && <span className=\"text-sm text-muted-foreground\">{step.description}</span>}\n              </span>\n            </span>\n          )\n          return (\n            <li key={i} className={cn(\"relative flex items-center\", across && \"@2xl:flex-1\")} aria-current={status === \"current\" ? \"step\" : undefined}>\n              {step.href && status !== \"upcoming\" ? (\n                <a href={step.href} className=\"rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50\">\n                  {body}\n                </a>\n              ) : (\n                body\n              )}\n              {i < steps.length - 1 && (\n                <span aria-hidden=\"true\" className={cn(\"mx-4 hidden h-0.5 flex-1 rounded-full\", across && \"@2xl:block\", status === \"done\" ? \"bg-primary\" : \"bg-border\")} />\n              )}\n            </li>\n          )\n        })}\n      </ol>\n    </nav>\n  )\n}\n\nexport { Steps, type Step }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/steps.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

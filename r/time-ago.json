@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "time-ago",
+  "title": "Time ago",
+  "dependencies": [
+    "cn@^0.4.0"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/time-ago.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nconst lang = () => (typeof document === \"undefined\" ? \"en\" : document.documentElement.lang || \"en\")\n\n/** `time` said from `now` in the page's language, short: \"3 min. ago\", \"in 2 days\", \"yesterday\". */\nexport function ago(time: string | number | Date, now = Date.now(), language = lang()): string {\n  const at = time instanceof Date ? time.getTime() : typeof time === \"number\" ? time : Date.parse(time)\n  if (!Number.isFinite(at)) return \"\"\n  const format = new Intl.RelativeTimeFormat(language, { numeric: \"auto\", style: \"short\" })\n  const steps: [number, Intl.RelativeTimeFormatUnit][] = [\n    [60, \"second\"],\n    [60, \"minute\"],\n    [24, \"hour\"],\n    [7, \"day\"],\n    [4.35, \"week\"],\n    [12, \"month\"],\n    [Infinity, \"year\"],\n  ]\n  let value = (at - now) / 1000\n  for (const [size, unit] of steps) {\n    if (Math.abs(value) < size) return format.format(Math.round(value), unit)\n    value /= size\n  }\n  return \"\"\n}\n\n// One clock for every TimeAgo on the page, ticking each minute while any is shown.\nconst minute = (() => {\n  let now = Date.now()\n  const listeners = new Set<() => void>()\n  let timer: ReturnType<typeof setInterval> | undefined\n  return {\n    get: () => now,\n    subscribe(changed: () => void) {\n      listeners.add(changed)\n      timer ??= setInterval(() => {\n        now = Date.now()\n        listeners.forEach((l) => l())\n      }, 60_000)\n      return () => {\n        listeners.delete(changed)\n        if (!listeners.size) timer = (clearInterval(timer), undefined)\n      }\n    },\n  }\n})()\n\n/** A time said from now (\"5 min. ago\"), said again each minute, the full date on hover. */\nfunction TimeAgo({ time, className, ...props }: Omit<React.ComponentProps<\"time\">, \"dateTime\"> & { time: string | number | Date }) {\n  const now = React.useSyncExternalStore(minute.subscribe, minute.get, minute.get)\n  const at = time instanceof Date ? time : new Date(time)\n  const valid = Number.isFinite(at.getTime())\n  return (\n    <time\n      data-slot=\"time-ago\"\n      className={cn(\"tabular-nums\", className)}\n      dateTime={valid ? at.toISOString() : undefined}\n      title={valid ? at.toLocaleString(lang(), { dateStyle: \"full\", timeStyle: \"short\" }) : undefined}\n      suppressHydrationWarning\n      {...props}\n    >\n      {ago(time, now)}\n    </time>\n  )\n}\n\nexport { TimeAgo }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/time-ago.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "illustration",
+  "title": "Illustration",
+  "dependencies": [
+    "cn@^0.4.0"
+  ],
+  "registryDependencies": [
+    "@sluurp/illustration-lib"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/illustration.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { illustrate, type Kind, type Options } from \"@/lib/illustration\"\n\n/**\n * A drawn illustration (characters, a face, a blob, sparkles, rings, dots, a squiggle, a badge, capsules):\n * the same seed draws the same picture. It fills its width.\n */\nfunction Illustration({ kind, label, className, ...options }: Options & { kind: Kind; /** What it shows, for screen readers; left out, it is decoration. */ label?: string; className?: string }) {\n  const key = JSON.stringify(options)\n  // Our own SVG text, drawn from numbers and the colours given: sized to its box, named or hidden.\n  const svg = React.useMemo(\n    () => illustrate(kind, options).replace(/^<svg([^>]*?)\\sheight=\"[^\"]*\"/, \"<svg$1\").replace(/^<svg([^>]*?)\\swidth=\"[^\"]*\"/, '<svg$1 width=\"100%\"'),\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n    [kind, key]\n  )\n  return <span data-slot=\"illustration\" className={cn(\"block [&>svg]:block [&>svg]:h-auto\", className)} {...(label ? { role: \"img\", \"aria-label\": label } : { \"aria-hidden\": true })} dangerouslySetInnerHTML={{ __html: svg }} />\n}\n\nexport { Illustration }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/illustration.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,23 @@
+/* Archivo (SIL Open Font License 1.1), from @fontsource/archivo: the headings' face. */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(./archivo/archivo-latin-700-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url(./archivo/archivo-latin-800-normal.woff2) format('woff2');
+}
+/* Martian Mono (SIL Open Font License 1.1), from @fontsource/martian-mono: code. */
+@font-face {
+  font-family: 'Martian Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./martian-mono/martian-mono-latin-400-normal.woff2) format('woff2');
+}

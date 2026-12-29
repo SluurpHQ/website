@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search-input",
+  "title": "Search input",
+  "dependencies": [
+    "cn@^0.4.0",
+    "lucide-react@^1.52.0"
+  ],
+  "registryDependencies": [
+    "input-group"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/search-input.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\nimport { SearchIcon } from \"lucide-react\"\n\nimport { InputGroup, InputGroupAddon, InputGroupInput } from \"@/components/ui/input-group\"\n\n/** A search box: a field with a magnifier inside it, named by what it says, the same everywhere. */\nfunction SearchInput({ label, className, ...props }: Omit<React.ComponentProps<\"input\">, \"type\"> & { label: string }) {\n  return (\n    <InputGroup data-slot=\"search-input\" className={cn(\"min-w-0 bg-background\", className)}>\n      <InputGroupAddon>\n        <SearchIcon />\n      </InputGroupAddon>\n      <InputGroupInput type=\"search\" spellCheck={false} placeholder={label} aria-label={label} {...props} />\n    </InputGroup>\n  )\n}\n\nexport { SearchInput }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/search-input.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fact",
+  "title": "Fact",
+  "dependencies": [
+    "cn@^0.4.0"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/fact.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n/** A small labelled value: the label above, the value cut short when it is too long. */\nfunction Fact({ label, className, children, ...props }: React.ComponentProps<\"div\"> & { label: React.ReactNode }) {\n  return (\n    <div data-slot=\"fact\" className={cn(\"min-w-0\", className)} {...props}>\n      <div className=\"text-xs text-muted-foreground\">{label}</div>\n      <div className=\"truncate text-sm\">{children}</div>\n    </div>\n  )\n}\n\nexport { Fact }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/fact.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

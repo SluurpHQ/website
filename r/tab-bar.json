@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tab-bar",
+  "title": "Tab bar",
+  "dependencies": [
+    "cn@^0.4.0",
+    "lucide-react@^1.52.0"
+  ],
+  "registryDependencies": [
+    "@sluurp/words"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/tab-bar.tsx",
+      "content": "import * as React from \"react\"\nimport { EllipsisIcon } from \"lucide-react\"\nimport { cn } from \"cn\"\n\nimport { word } from \"@/lib/words\"\n\ntype Tab = {\n  href: string\n  icon?: React.ReactNode\n  label: string\n  /** Unread, on the icon's corner: 0 shows nothing, past 99 is \"99+\". */\n  badge?: number\n  current?: boolean\n}\n\nconst TAB =\n  \"flex min-h-[49px] min-w-0 flex-col items-center justify-center gap-0.5 px-0.5 text-[10px] leading-[1.1] font-medium text-muted-foreground aria-[current=page]:text-primary [&_svg]:size-6\"\n\n/** A phone's bar of places at the bottom of the screen, as iOS draws one, with \"More\" when `onMore` is given. */\nfunction TabBar({\n  tabs,\n  label = word(\"navigation\"),\n  more = word(\"more\"),\n  onMore,\n  onGo,\n  className,\n  ...props\n}: React.ComponentProps<\"nav\"> & { tabs: Tab[]; label?: string; more?: React.ReactNode; onMore?: () => void; onGo?: () => void }) {\n  return (\n    <nav\n      aria-label={label}\n      data-slot=\"tab-bar\"\n      className={cn(\n        \"fixed inset-x-0 bottom-0 z-30 grid auto-cols-fr grid-flow-col border-t bg-background/85 px-1 pt-1 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-[1.8]\",\n        className,\n      )}\n      {...props}\n    >\n      {tabs.map((tab) => (\n        <a key={tab.href} href={tab.href} className={TAB} aria-current={tab.current ? \"page\" : undefined} onClick={onGo}>\n          <span className=\"relative\">\n            {tab.icon}\n            {!!tab.badge && tab.badge > 0 && (\n              <span className=\"absolute -top-1 left-3.5 h-[18px] min-w-[18px] rounded-full bg-destructive px-[5px] text-center text-[11px] leading-[18px] font-semibold text-white tabular-nums\">\n                {tab.badge > 99 ? \"99+\" : tab.badge}\n              </span>\n            )}\n          </span>\n          <span className=\"max-w-full truncate\">{tab.label}</span>\n        </a>\n      ))}\n      {onMore && (\n        <button type=\"button\" className={TAB} onClick={onMore}>\n          <EllipsisIcon />\n          <span className=\"max-w-full truncate\">{more}</span>\n        </button>\n      )}\n    </nav>\n  )\n}\n\nexport { TabBar, type Tab }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/tab-bar.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

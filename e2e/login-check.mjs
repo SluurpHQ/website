@@ -1,0 +1,13 @@
+import { chromium } from "@playwright/test";
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1024, height: 640 } });
+const errors = [];
+page.on("pageerror", (e) => errors.push(String(e)));
+page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+page.on("response", (r) => { if (/auto|dev_signin|auth/.test(r.url())) errors.push(`${r.status()} ${r.url()}`); });
+await page.goto("http://localhost:8091/_/");
+await page.waitForTimeout(5000);
+console.log("h1:", await page.locator("h1").first().textContent().catch(() => "?"));
+await page.screenshot({ path: process.argv[2] ?? "login.png" });
+console.log(errors.slice(0, 10).join("\n"));
+await browser.close();

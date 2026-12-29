@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    // Environment setup & latest features
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "target": "ESNext",
+    "module": "Preserve",
+    "moduleDetection": "force",
+    "jsx": "react-jsx",
+    "allowJs": true,
+    "types": ["bun"],
+
+    // Bundler mode
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+
+    // Best practices
+    "strict": true,
+    "skipLibCheck": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+
+    // Some stricter flags (disabled by default)
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noPropertyAccessFromIndexSignature": false,
+
+    // shadcn's components and their imports
+    "paths": {
+      "@/*": ["./*"],
+      "@sluurp/client": ["./.sluurp/packages/client/index.d.ts"],
+      "@sluurp/client/*": ["./.sluurp/packages/client/*"],
+      "@sluurp/react": ["./.sluurp/packages/react/index.d.ts"]
+    }
+  },
+  "exclude": ["vendor", "node_modules", ".sluurp"]
+}

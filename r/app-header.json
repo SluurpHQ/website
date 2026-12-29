@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-header",
+  "title": "App header",
+  "dependencies": [
+    "cn@^0.4.0"
+  ],
+  "registryDependencies": [
+    "@sluurp/band",
+    "@sluurp/dots-separator",
+    "breadcrumb"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/app-header.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from \"@/components/ui/breadcrumb\"\nimport { DotsSeparator } from \"@/components/sluurp/dots-separator\"\nimport { bandStyle } from \"@/lib/band\"\n\ntype Crumb = { label: React.ReactNode; href?: string }\n\n/**\n * An app's bar over its page: `start` (a sidebar's trigger) and a rule after it, where you are, then `tools` and\n * `end`. Given a `tint`, a band of that colour with words made to read on it.\n */\nfunction AppHeader({\n  crumbs = [],\n  tint,\n  start,\n  tools,\n  end,\n  className,\n  style,\n  ...props\n}: React.ComponentProps<\"header\"> & {\n  crumbs?: Crumb[]\n  tint?: [number, number, number] | string | null\n  start?: React.ReactNode\n  tools?: React.ReactNode\n  end?: React.ReactNode\n}) {\n  return (\n    <header\n      data-slot=\"app-header\"\n      className={cn(\n        \"sticky top-0 z-10 flex h-[calc(3.5rem+env(safe-area-inset-top))] shrink-0 items-center gap-2 border-b bg-[var(--band,var(--background))] px-3 pt-[env(safe-area-inset-top)] text-foreground md:px-4\",\n        className,\n      )}\n      style={{ ...bandStyle(tint), ...style }}\n      {...props}\n    >\n      {start}\n      {start && <DotsSeparator className=\"mr-1\" />}\n      <Breadcrumb className=\"min-w-0 flex-1\">\n        <BreadcrumbList className=\"flex-nowrap\">\n          {crumbs.map((crumb, i) => {\n            const last = i === crumbs.length - 1\n            return (\n              <React.Fragment key={i}>\n                <BreadcrumbItem className={cn(\"min-w-0\", !last && \"hidden md:inline-flex\")}>\n                  {last || !crumb.href ? <BreadcrumbPage className=\"truncate\">{crumb.label}</BreadcrumbPage> : <BreadcrumbLink href={crumb.href}>{crumb.label}</BreadcrumbLink>}\n                </BreadcrumbItem>\n                {!last && <BreadcrumbSeparator className=\"hidden md:block\" />}\n              </React.Fragment>\n            )\n          })}\n        </BreadcrumbList>\n      </Breadcrumb>\n      {tools && <div className=\"flex shrink-0 items-center gap-2\">{tools}</div>}\n      {end}\n    </header>\n  )\n}\n\nexport { AppHeader, type Crumb }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/app-header.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

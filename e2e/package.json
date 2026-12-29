@@ -1,0 +1,16 @@
+{
+  "name": "sluurp-website-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Browser tests for the website and the examples it shows, run by the Sluurp binary checked out beside this repository (../sluurp, or SLUURP_REPO / SLUURP_BIN).",
+  "scripts": {
+    "smoke": "playwright test --grep @smoke",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  },
+  "packageManager": "pnpm@12.6.0"
+}

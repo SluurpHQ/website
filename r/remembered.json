@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "remembered",
+  "title": "Remembered",
+  "dependencies": [
+    "@sluurp/twist/signals"
+  ],
+  "files": [
+    {
+      "path": "lib/remembered.ts",
+      "content": "import { signal } from \"@sluurp/twist/signals\"\n\n/**\n * A signal this browser remembers: read from `localStorage` once, written back on each change. For a reader's own\n * conveniences (a folded group, a list's width, a view), never for anything that must reach the server; a browser that\n * keeps nothing (a private window) starts from `start` each time.\n */\nexport function remembered<T>(key: string, start: T) {\n  let first = start\n  try {\n    const kept = localStorage.getItem(key)\n    const was = kept === null ? undefined : JSON.parse(kept)\n    // Kept by another version in another shape: started afresh.\n    if (was !== undefined && typeof was === typeof start && Array.isArray(was) === Array.isArray(start)) first = was as T\n  } catch {}\n  const s = signal<T>(first)\n  const set = s.set.bind(s)\n  s.set = (value: T) => {\n    set(value)\n    try {\n      localStorage.setItem(key, JSON.stringify(value))\n    } catch {}\n  }\n  return s\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "description-list",
+  "title": "Description list",
+  "dependencies": [
+    "cn@^0.4.0"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/description-list.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n/** Terms and their details: one under the other on a phone, side by side from a medium container up. */\nfunction DescriptionList({\n  items,\n  className,\n  children,\n  ...props\n}: React.ComponentProps<\"dl\"> & { items?: { term: React.ReactNode; details: React.ReactNode }[] }) {\n  return (\n    <div className=\"@container\">\n      <dl data-slot=\"description-list\" className={cn(\"grid grid-cols-1 text-sm/6 @md:grid-cols-[minmax(10rem,30%)_auto]\", className)} {...props}>\n        {items\n          ? items.map((item, i) => (\n              <React.Fragment key={i}>\n                <DescriptionTerm>{item.term}</DescriptionTerm>\n                <DescriptionDetails>{item.details}</DescriptionDetails>\n              </React.Fragment>\n            ))\n          : children}\n      </dl>\n    </div>\n  )\n}\n\nfunction DescriptionTerm({ className, ...props }: React.ComponentProps<\"dt\">) {\n  return (\n    <dt\n      data-slot=\"description-term\"\n      className={cn(\"col-start-1 border-t pt-3 text-muted-foreground first:border-none @md:py-3 @md:[&:nth-child(1)]:border-none\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction DescriptionDetails({ className, ...props }: React.ComponentProps<\"dd\">) {\n  return <dd data-slot=\"description-details\" className={cn(\"pt-1 pb-3 @md:border-t @md:py-3 @md:[&:nth-child(2)]:border-none\", className)} {...props} />\n}\n\nexport { DescriptionList, DescriptionTerm, DescriptionDetails }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/description-list.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

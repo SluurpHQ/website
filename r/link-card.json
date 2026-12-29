@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "link-card",
+  "title": "Link card",
+  "dependencies": [
+    "cn@^0.4.0"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/link-card.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\n/** A link shown as a card: its site, title, description and picture (beside the words from `sm` up). */\nfunction LinkCard({\n  href,\n  site,\n  title,\n  description,\n  image,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"a\">, \"title\"> & { href: string; site?: string | null; title: React.ReactNode; description?: React.ReactNode; image?: string | null }) {\n  let host = href\n  try {\n    host = new URL(href).hostname\n  } catch {}\n  return (\n    <a\n      data-slot=\"link-card\"\n      href={href}\n      target=\"_blank\"\n      rel=\"noopener noreferrer nofollow\"\n      className={cn(\"@container flex overflow-hidden rounded-lg border transition-colors hover:bg-accent/40\", className)}\n      {...props}\n    >\n      {image && <img src={image} alt=\"\" loading=\"lazy\" className=\"hidden w-32 shrink-0 object-cover outline -outline-offset-1 outline-black/8 @sm:block dark:outline-white/8\" />}\n      <span className=\"grid min-w-0 gap-0.5 p-3\">\n        <span className=\"truncate text-xs text-muted-foreground\">{site || host}</span>\n        <span className=\"line-clamp-2 text-sm font-medium\">{title}</span>\n        {description && <span className=\"line-clamp-2 text-xs text-muted-foreground\">{description}</span>}\n      </span>\n    </a>\n  )\n}\n\nexport { LinkCard }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/link-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

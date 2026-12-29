@@ -1,0 +1,6 @@
+/* The Tailwind of shadcn's components, as every shadcn app imports it: its variants (data-selected means
+ * [data-selected="true"]) and utilities. Read by Updraft, Sluurp's Tailwind. */
+@import "shadcn/tailwind.css";
+/* Blocks arrives as a package (the Pages demo), and Tailwind skips node_modules: its classes are made only when it
+   is told to look. */
+@source "./node_modules/@sluurp-plugins";

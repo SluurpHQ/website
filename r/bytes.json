@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bytes",
+  "title": "Bytes",
+  "files": [
+    {
+      "path": "lib/bytes.ts",
+      "content": "/** A size in bytes as people read it: `1.2 MB`, `840 kB`, `0 B` (powers of 1000, as file managers show them). */\nexport function bytes(size: unknown): string {\n  const n = Number(size) || 0\n  if (!n) return \"0 B\"\n  const units = [\"B\", \"kB\", \"MB\", \"GB\", \"TB\"]\n  const step = Math.min(Math.floor(Math.log10(n) / 3), units.length - 1)\n  const value = n / 1000 ** step\n  return `${value >= 10 || step === 0 ? Math.round(value) : value.toFixed(1)} ${units[step]}`\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "records",
+  "title": "Records",
+  "dependencies": [
+    "@sluurp/react"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/records.tsx",
+      "content": "import * as React from \"react\"\nimport { useLive } from \"@sluurp/react\"\n\n/**\n * A collection's records drawn by `children` (a function of a record), kept current as they are added, changed and\n * removed: `empty` where there are none, nothing while they are on their way.\n *\n *     <Records from=\"posts\" sort=\"-created\" filter='status = \"published\"'>{(post) => <PostCard post={post} />}</Records>\n */\nfunction Records<Row extends Record<string, any> = Record<string, any>>({\n  from,\n  sort,\n  filter,\n  expand,\n  limit = 20,\n  empty = null,\n  children,\n}: {\n  from: string\n  /** A field to sort by, `-` first for newest or largest first. */\n  sort?: string\n  /** Which records: the API's filter, `status = \"published\"`. */\n  filter?: string\n  /** Related records to embed, by field. */\n  expand?: string\n  limit?: number\n  empty?: React.ReactNode\n  children: (record: Row, index: number) => React.ReactNode\n}) {\n  const { rows, ready } = useLive<Row>(from, { sort, filter, expand, limit })\n  if (!rows.length) return ready ? empty : null\n  return rows.slice(0, limit).map((row, i) => <React.Fragment key={row.id ?? i}>{children(row, i)}</React.Fragment>)\n}\n\nexport { Records }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/records.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pull-to-refresh",
+  "title": "Pull to refresh",
+  "dependencies": [
+    "cn@^0.4.0",
+    "lucide-react@^1.52.0"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/pull-to-refresh.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { RefreshCwIcon } from \"lucide-react\"\n\nimport { cn } from \"cn\"\n\n/**\n * Pull down at the top to fetch again, on a touch screen. The indicator grows as the finger pulls; let go far enough\n * and `onRefresh` runs, the indicator spinning until it settles. `scroller` is what scrolls, when it is not the page.\n */\nfunction PullToRefresh({\n  onRefresh,\n  scroller,\n  className,\n  children,\n  ...props\n}: React.ComponentProps<\"div\"> & { onRefresh: () => unknown; scroller?: React.RefObject<HTMLElement | null> }) {\n  const bar = React.useRef<HTMLDivElement>(null)\n  const icon = React.useRef<SVGSVGElement>(null)\n  const [busy, setBusy] = React.useState(false)\n\n  const down = (e: React.PointerEvent) => {\n    const top = scroller?.current ? scroller.current.scrollTop : (document.scrollingElement?.scrollTop ?? 0)\n    if (e.pointerType !== \"touch\" || busy || top > 0 || !bar.current) return\n    const b = bar.current\n    const y0 = e.clientY\n    let pull = 0\n    const move = (m: PointerEvent) => {\n      pull = Math.max(0, m.clientY - y0)\n      const h = Math.min(72, pull / 2)\n      b.style.transition = \"none\"\n      b.style.height = `${h}px`\n      if (icon.current) {\n        icon.current.style.transform = `rotate(${pull * 2}deg)`\n        icon.current.style.opacity = String(Math.min(1, h / 56))\n      }\n    }\n    const up = async () => {\n      removeEventListener(\"pointermove\", move)\n      removeEventListener(\"pointerup\", up)\n      removeEventListener(\"pointercancel\", up)\n      b.style.transition = \"height 180ms ease-out\"\n      if (pull / 2 < 56) {\n        b.style.height = \"0\"\n        return\n      }\n      setBusy(true)\n      b.style.height = \"48px\"\n      try {\n        await onRefresh()\n      } finally {\n        setBusy(false)\n        b.style.height = \"0\"\n      }\n    }\n    addEventListener(\"pointermove\", move)\n    addEventListener(\"pointerup\", up)\n    addEventListener(\"pointercancel\", up)\n  }\n\n  return (\n    <div data-slot=\"pull-to-refresh\" className={className} onPointerDown={down} {...props}>\n      <div ref={bar} aria-hidden=\"true\" className=\"flex h-0 items-center justify-center overflow-hidden text-muted-foreground\">\n        <RefreshCwIcon ref={icon} className={cn(\"size-5\", busy && \"animate-spin\")} />\n      </div>\n      {children}\n    </div>\n  )\n}\n\nexport { PullToRefresh }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/pull-to-refresh.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

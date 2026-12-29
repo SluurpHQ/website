@@ -1,0 +1,17 @@
+{
+  "collections": [
+    {
+      "name": "activations",
+      "schema": [
+        { "name": "license", "type": "text", "required": true },
+        { "name": "licensee", "type": "text" },
+        { "name": "bound", "type": "text", "required": true },
+        { "name": "host", "type": "text" },
+        { "name": "key", "type": "text", "required": true },
+        { "name": "activation", "type": "text", "required": true },
+        { "name": "active", "type": "bool" },
+        { "name": "moved_to", "type": "text" }
+      ]
+    }
+  ]
+}

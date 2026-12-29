@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-controllable",
+  "title": "Use controllable",
+  "files": [
+    {
+      "path": "hooks/use-controllable.ts",
+      "content": "import * as React from \"react\"\n\n/**\n * A value a component holds itself unless its caller does: `value` given, the caller's (told of changes by\n * `onChange`); not given, the component's own, starting at `defaultValue`.\n */\nexport function useControllable<T>(value: T | undefined, defaultValue: T | (() => T), onChange?: (value: T) => void): [T, (next: T) => void] {\n  const [own, setOwn] = React.useState(defaultValue)\n  const controlled = value !== undefined\n  const set = React.useCallback(\n    (next: T) => {\n      if (!controlled) setOwn(() => next)\n      onChange?.(next)\n    },\n    [controlled, onChange],\n  )\n  return [controlled ? value : own, set]\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

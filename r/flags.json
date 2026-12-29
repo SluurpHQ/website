@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flags",
+  "title": "Flags",
+  "files": [
+    {
+      "path": "lib/flags.tsx",
+      "content": "import type { ReactNode } from \"react\"\n\nconst stripes = (colours: string[], across = false) => (\n  <svg viewBox=\"0 0 3 3\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n    {colours.map((fill, i) => (across ? <rect key={i} y={i} width=\"3\" height=\"1\" fill={fill} /> : <rect key={i} x={i} width=\"1\" height=\"3\" fill={fill} />))}\n  </svg>\n)\n\n/** Flags for the languages the kit speaks, by language code, drawn to fill a square. */\nexport const FLAGS: Record<string, () => ReactNode> = {\n  en: () => (\n    <svg viewBox=\"0 0 60 60\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\">\n      <rect width=\"60\" height=\"60\" fill=\"#012169\" />\n      <path d=\"M0 0l60 60M60 0L0 60\" stroke=\"#fff\" strokeWidth=\"12\" />\n      <path d=\"M0 0l60 60M60 0L0 60\" stroke=\"#C8102E\" strokeWidth=\"4\" />\n      <path d=\"M30 0v60M0 30h60\" stroke=\"#fff\" strokeWidth=\"20\" />\n      <path d=\"M30 0v60M0 30h60\" stroke=\"#C8102E\" strokeWidth=\"12\" />\n    </svg>\n  ),\n  fr: () => stripes([\"#0055A4\", \"#fff\", \"#EF4135\"]),\n  ro: () => stripes([\"#002B7F\", \"#FCD116\", \"#CE1126\"]),\n  it: () => stripes([\"#009246\", \"#fff\", \"#CE2B37\"]),\n  be: () => stripes([\"#000\", \"#FDDA24\", \"#EF3340\"]),\n  ie: () => stripes([\"#169B62\", \"#fff\", \"#FF883E\"]),\n  de: () => stripes([\"#000\", \"#DD0000\", \"#FFCE00\"], true),\n  nl: () => stripes([\"#AE1C28\", \"#fff\", \"#21468B\"], true),\n  ru: () => stripes([\"#fff\", \"#0039A6\", \"#D52B1E\"], true),\n  hu: () => stripes([\"#CE2939\", \"#fff\", \"#477050\"], true),\n  bg: () => stripes([\"#fff\", \"#00966E\", \"#D62612\"], true),\n  es: () => (\n    <svg viewBox=\"0 0 3 4\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n      <rect width=\"3\" height=\"4\" fill=\"#AA151B\" />\n      <rect y=\"1\" width=\"3\" height=\"2\" fill=\"#F1BF00\" />\n    </svg>\n  ),\n  pl: () => stripes([\"#fff\", \"#DC143C\"], true),\n  uk: () => stripes([\"#0057B7\", \"#FFD700\"], true),\n}\n\n/** The flag for a language code (`fr`, `en-GB`), or nothing when the kit has none. */\nexport const flagOf = (code: string): ReactNode => FLAGS[code.toLowerCase().split(/[-_]/)[0]!]?.() ?? null\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

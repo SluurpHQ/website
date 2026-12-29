@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "qr-code",
+  "title": "Qr code",
+  "dependencies": [
+    "cn@^0.4.0"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/qr-code.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"cn\"\n\nconst drawn = new Map<string, Promise<string>>()\n\n/** The code's SVG, drawn by the server (`GET /api/qr?text=…`), fetched once per text. */\nfunction qrSvg(text: string): Promise<string> {\n  let got = drawn.get(text)\n  if (!got) {\n    got = fetch(`/api/qr?text=${encodeURIComponent(text)}`).then((r) => (r.ok ? r.text() : \"\"))\n    drawn.set(text, got)\n  }\n  return got\n}\n\n/** A QR code inline, in `currentColor`, so it takes the colour of the text around it (dark mode included). */\nfunction QrCode({ text, label, className }: { text: string; label?: string; className?: string }) {\n  const [svg, setSvg] = React.useState(\"\")\n  React.useEffect(() => {\n    let live = true\n    qrSvg(text).then((got) => live && setSvg(got.replace(/^<\\?xml[^>]*>\\s*/, \"\")))\n    return () => {\n      live = false\n    }\n  }, [text])\n  // The markup is the server's own rendering of a code, not the text.\n  return <div role=\"img\" aria-label={label} className={cn(\"size-32 [&>svg]:size-full\", className)} dangerouslySetInnerHTML={{ __html: svg }} />\n}\n\nexport { QrCode }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/qr-code.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

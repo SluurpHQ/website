@@ -1,0 +1,140 @@
+{
+  "version": "0.1.0",
+  "machine": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "threads": 16,
+  "os": "windows",
+  "rows": 10000,
+  "measures": [
+    {
+      "what": "create, one at a time",
+      "ops": 2000,
+      "width": 1,
+      "per_second": 6308,
+      "p50_ms": 0.124,
+      "p99_ms": 0.336
+    },
+    {
+      "what": "create, 32 at once",
+      "ops": 8000,
+      "width": 32,
+      "per_second": 3939,
+      "p50_ms": 4.656,
+      "p99_ms": 60.301
+    },
+    {
+      "what": "read one row by id, one caller",
+      "ops": 10000,
+      "width": 1,
+      "per_second": 21728,
+      "p50_ms": 0.04,
+      "p99_ms": 0.098
+    },
+    {
+      "what": "list 20, filtered on an index, one caller",
+      "ops": 10000,
+      "width": 1,
+      "per_second": 7975,
+      "p50_ms": 0.116,
+      "p99_ms": 0.199
+    },
+    {
+      "what": "read one row by id, 32 at once",
+      "ops": 50000,
+      "width": 32,
+      "per_second": 25847,
+      "p50_ms": 0.66,
+      "p99_ms": 14.915
+    },
+    {
+      "what": "list 20, filtered on an index, 32 at once",
+      "ops": 20000,
+      "width": 32,
+      "per_second": 23222,
+      "p50_ms": 1.354,
+      "p99_ms": 3.417
+    },
+    {
+      "what": "count by group (10000 rows), 32 at once",
+      "ops": 2000,
+      "width": 32,
+      "per_second": 24041,
+      "p50_ms": 1.084,
+      "p99_ms": 5.323
+    },
+    {
+      "what": "list 20 under a row rule, 32 at once",
+      "ops": 20000,
+      "width": 32,
+      "per_second": 41618,
+      "p50_ms": 0.681,
+      "p99_ms": 2.423
+    },
+    {
+      "what": "update one field, 32 at once",
+      "ops": 5000,
+      "width": 32,
+      "per_second": 7721,
+      "p50_ms": 2.186,
+      "p99_ms": 41.342
+    },
+    {
+      "what": "create with history kept, 32 at once",
+      "ops": 5000,
+      "width": 32,
+      "per_second": 2946,
+      "p50_ms": 6.399,
+      "p99_ms": 72.496
+    },
+    {
+      "what": "list 20 as it stood (asOf), 32 at once",
+      "ops": 2000,
+      "width": 32,
+      "per_second": 6513,
+      "p50_ms": 4.044,
+      "p99_ms": 29.912
+    },
+    {
+      "what": "delete, 32 at once",
+      "ops": 2000,
+      "width": 32,
+      "per_second": 1912,
+      "p50_ms": 10.319,
+      "p99_ms": 83.838
+    }
+  ],
+  "baseline": [
+    {
+      "what": "create, one at a time",
+      "ops": 10000,
+      "width": 1,
+      "per_second": 11404,
+      "p50_ms": 0.065,
+      "p99_ms": 0.161
+    },
+    {
+      "what": "read one row by id, one caller",
+      "ops": 10000,
+      "width": 1,
+      "per_second": 214210,
+      "p50_ms": 0.005,
+      "p99_ms": 0.005
+    },
+    {
+      "what": "list 20, filtered on an index, one caller",
+      "ops": 10000,
+      "width": 1,
+      "per_second": 47475,
+      "p50_ms": 0.021,
+      "p99_ms": 0.03
+    },
+    {
+      "what": "count by group (10000 rows), one caller",
+      "ops": 2000,
+      "width": 1,
+      "per_second": 4651,
+      "p50_ms": 0.21,
+      "p99_ms": 0.348
+    }
+  ],
+  "score": 2048
+}

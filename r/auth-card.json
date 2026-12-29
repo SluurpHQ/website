@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "auth-card",
+  "title": "Auth card",
+  "dependencies": [
+    "cn@^0.4.0"
+  ],
+  "registryDependencies": [
+    "@sluurp/flags",
+    "card"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/auth-card.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nimport { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\"\nimport { flagOf } from \"@/lib/flags\"\n\ntype AuthLanguage = {\n  /** Its code, such as \"en\": what `onLanguageChange` is given when it is chosen. */\n  value: string\n  /** Its name in its own language, such as \"Français\", read out by screen readers. */\n  label: string\n  /** Its flag, in a circle. Without one, its short name. */\n  flag?: React.ReactNode\n  /** A short name for when there is no flag, such as \"FR\"; the code when there is neither. */\n  short?: string\n}\n\n/**\n * A sign-in page: the product's mark and name, a card with a title and what the app puts in it, the languages\n * under it, and small print.\n */\nfunction AuthCard({\n  brand,\n  mark,\n  home = \"./\",\n  title,\n  description,\n  footnote,\n  languages = [],\n  language,\n  onLanguageChange,\n  languagesLabel = \"Language\",\n  flags = false,\n  children,\n}: {\n  brand?: React.ReactNode\n  mark?: React.ReactNode\n  home?: string\n  title: React.ReactNode\n  description?: React.ReactNode\n  footnote?: React.ReactNode\n  languages?: AuthLanguage[]\n  language?: string\n  onLanguageChange?: (language: string) => void\n  languagesLabel?: string\n  flags?: boolean\n  children?: React.ReactNode\n}) {\n  return (\n    <div data-slot=\"auth-card\" className=\"flex min-h-svh w-full flex-col items-center justify-center gap-6 bg-muted p-4 md:p-10\">\n      <div className=\"flex w-full max-w-sm flex-col gap-6\">\n        {(brand || mark) && (\n          <a href={home} className=\"flex items-center gap-2 self-center font-medium\">\n            {mark && <span className=\"flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground [&_svg]:size-4\">{mark}</span>}\n            {brand}\n          </a>\n        )}\n        <Card>\n          <CardHeader className=\"text-center\">\n            <CardTitle className=\"text-xl\">{title}</CardTitle>\n            {description && <CardDescription>{description}</CardDescription>}\n          </CardHeader>\n          <CardContent>{children}</CardContent>\n        </Card>\n        {languages.length > 0 && language !== undefined && (\n          <div className=\"flex items-center justify-center gap-1\" role=\"group\" aria-label={languagesLabel}>\n            {languages.map((entry) => {\n              const chosen = language === entry.value\n              const flag = entry.flag ?? (flags ? flagOf(entry.value) : null)\n              return (\n                <button\n                  key={entry.value}\n                  type=\"button\"\n                  className={cn(\n                    \"transition\",\n                    flag\n                      ? cn(\"size-8 overflow-hidden rounded-full border-2\", chosen ? \"border-primary\" : \"border-transparent opacity-60 hover:opacity-100\")\n                      : cn(\"h-8 px-2 text-xs font-medium\", chosen ? \"text-foreground\" : \"text-muted-foreground hover:text-foreground\"),\n                  )}\n                  aria-label={entry.label}\n                  aria-pressed={chosen}\n                  onClick={() => onLanguageChange?.(entry.value)}\n                >\n                  <span className=\"grid size-full place-items-center [&>svg]:size-full\">{flag || (entry.short ?? entry.value)}</span>\n                </button>\n              )\n            })}\n          </div>\n        )}\n        {footnote && <p className=\"px-6 text-center text-xs text-balance text-muted-foreground\">{footnote}</p>}\n      </div>\n    </div>\n  )\n}\n\nexport { AuthCard, type AuthLanguage }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/auth-card.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

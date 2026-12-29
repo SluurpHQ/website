@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stacked-list",
+  "title": "Stacked list",
+  "dependencies": [
+    "cn@^0.4.0"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/stacked-list.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\ntype StackedItem = {\n  title: React.ReactNode\n  subtitle?: React.ReactNode\n  /** At the row's start: an Avatar, an icon. */\n  leading?: React.ReactNode\n  /** At the row's end: a role, a date, a Badge, a button. */\n  meta?: React.ReactNode\n  href?: string\n}\n\n/** Rows of a title, a line under it, and what goes with it; in a bordered box unless `bordered` is false. */\nfunction StackedList({ items = [], bordered = true, className, ...props }: React.ComponentProps<\"ul\"> & { items?: StackedItem[]; bordered?: boolean }) {\n  return (\n    <ul role=\"list\" data-slot=\"stacked-list\" className={cn(\"divide-y\", bordered && \"overflow-hidden rounded-xl border\", className)} {...props}>\n      {items.map((item, i) => {\n        const row = (\n          <span className=\"flex items-center gap-3 px-4 py-3\">\n            {item.leading && <span className=\"flex shrink-0\">{item.leading}</span>}\n            <span className=\"grid min-w-0 flex-1\">\n              <span className=\"truncate text-sm font-medium\">{item.title}</span>\n              {item.subtitle && <span className=\"truncate text-sm text-muted-foreground\">{item.subtitle}</span>}\n            </span>\n            {item.meta && <span className=\"flex shrink-0 items-center gap-2 text-sm text-muted-foreground\">{item.meta}</span>}\n          </span>\n        )\n        return (\n          <li key={i}>\n            {item.href ? (\n              <a href={item.href} className=\"block transition-colors hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:outline-none\">\n                {row}\n              </a>\n            ) : (\n              row\n            )}\n          </li>\n        )\n      })}\n    </ul>\n  )\n}\n\nexport { StackedList, type StackedItem }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/stacked-list.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "zoom-bar",
+  "title": "Zoom bar",
+  "dependencies": [
+    "cn@^0.4.0",
+    "lucide-react@^1.52.0"
+  ],
+  "registryDependencies": [
+    "@sluurp/tip",
+    "@sluurp/use-controllable",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/zoom-bar.tsx",
+      "content": "import * as React from \"react\"\nimport { MinusIcon, PlusIcon } from \"lucide-react\"\nimport { cn } from \"cn\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Tip } from \"@/components/sluurp/tip\"\nimport { useControllable } from \"@/hooks/use-controllable\"\n\n/** A zoom said as people say it: a percentage up to 1000%, then times (\"12×\", \"3.4k×\", \"2.1e7×\"). */\nconst said = (k: number) => {\n  if (k < 10) return `${Math.round(k * 100)}%`\n  if (k < 1000) return `${Math.round(k)}×`\n  if (k < 1e6) return `${(k / 1000).toPrecision(2)}k×`\n  return `${k.toExponential(1).replace(\"+\", \"\")}×`\n}\n\n/**\n * A view's zoom: − and + by `step` percent (times that much each press when there is no largest), the percentage\n * pressed for 100% or dragged up and down to zoom. `NaN` is a zoom with no one value: \"—\". More buttons go after +.\n */\nfunction ZoomBar({\n  value,\n  defaultValue = 1,\n  onValueChange,\n  step = 10,\n  min = 10,\n  max = 500,\n  format = said,\n  onZoomOut,\n  onZoomIn,\n  onReset,\n  zoomOutLabel = \"Zoom out\",\n  zoomInLabel = \"Zoom in\",\n  resetLabel = \"Back to 100%\",\n  className,\n  children,\n}: {\n  /** How far it is zoomed, 1 being 100%. */\n  value?: number\n  defaultValue?: number\n  onValueChange?: (zoom: number) => void\n  step?: number\n  min?: number\n  max?: number\n  format?: (zoom: number) => string\n  /** Called instead of the usual step, for a view that zooms its own way. */\n  onZoomOut?: () => void\n  onZoomIn?: () => void\n  onReset?: () => void\n  zoomOutLabel?: string\n  zoomInLabel?: string\n  resetLabel?: string\n  className?: string\n  children?: React.ReactNode\n}) {\n  const [zoom, setZoom] = useControllable(value, defaultValue, onValueChange)\n  const now = Number.isFinite(zoom) ? zoom : undefined\n  const to = (k: number) => {\n    const kept = Math.max(min / 100, Math.min(max / 100, k))\n    setZoom(kept < 10 ? Math.round(kept * 100) / 100 : kept)\n  }\n  const stepBy = (sign: 1 | -1) => {\n    const k = now ?? 1\n    to(Number.isFinite(max) ? k + (sign * step) / 100 : k * (1 + step / 100) ** sign)\n  }\n  const dragged = React.useRef(false)\n  return (\n    <div\n      data-slot=\"zoom-bar\"\n      role=\"toolbar\"\n      aria-label=\"Zoom\"\n      className={cn(\"flex w-fit items-center gap-px rounded-lg border bg-background p-0.5 shadow-sm select-none [&_svg]:size-3.5\", className)}\n      onPointerDown={(e) => e.stopPropagation()}\n    >\n      <Tip label={zoomOutLabel}>\n        <Button size=\"icon-xs\" variant=\"ghost\" aria-label={zoomOutLabel} onClick={onZoomOut ?? (() => stepBy(-1))}>\n          <MinusIcon />\n        </Button>\n      </Tip>\n      <Tip label={resetLabel}>\n        <button\n          type=\"button\"\n          className=\"h-5 min-w-10 cursor-ns-resize rounded px-1 text-center text-[11px] text-muted-foreground tabular-nums hover:bg-accent\"\n          onPointerDown={(e) => {\n            const from = now ?? 1\n            const y = e.clientY\n            const el = e.currentTarget\n            el.setPointerCapture(e.pointerId)\n            const follow = (m: PointerEvent) => {\n              if (Math.abs(m.clientY - y) < 3 && !dragged.current) return\n              dragged.current = true\n              to(from * 2 ** ((y - m.clientY) / 120))\n            }\n            el.addEventListener(\"pointermove\", follow)\n            el.addEventListener(\"pointerup\", () => el.removeEventListener(\"pointermove\", follow), { once: true })\n          }}\n          onClick={() => {\n            if (dragged.current) return void (dragged.current = false)\n            ;(onReset ?? (() => to(1)))()\n          }}\n        >\n          {now === undefined ? \"—\" : format(now)}\n        </button>\n      </Tip>\n      <Tip label={zoomInLabel}>\n        <Button size=\"icon-xs\" variant=\"ghost\" aria-label={zoomInLabel} onClick={onZoomIn ?? (() => stepBy(1))}>\n          <PlusIcon />\n        </Button>\n      </Tip>\n      {children}\n    </div>\n  )\n}\n\nexport { ZoomBar }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/zoom-bar.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

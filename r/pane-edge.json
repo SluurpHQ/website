@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pane-edge",
+  "title": "Pane edge",
+  "dependencies": [
+    "cn@^0.4.0"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/pane-edge.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"cn\"\n\n/**\n * The edge between a list and what it opens, to resize the list: dragged, arrowed, or Enter to fold it to a rail (of\n * icons, avatars) and back. Nothing rests between the rail and `snap`, the narrowest a list with words is: it falls to\n * whichever is nearer. The list's width is the caller's to keep (a `remembered` signal keeps it between visits).\n */\nfunction PaneEdge({\n  width,\n  onWidth,\n  rail,\n  open,\n  widest,\n  snap,\n  controls,\n  className,\n}: {\n  width: number\n  onWidth: (width: number) => void\n  /** The width folded: the list's icons alone. */\n  rail: number\n  /** The width it unfolds to. */\n  open: number\n  widest: number\n  snap: number\n  /** The id of the list it resizes. */\n  controls?: string\n  className?: string\n}) {\n  const [dragging, setDragging] = React.useState(false)\n  const held = (pixels: number) => {\n    const w = Math.min(widest, Math.max(rail, pixels))\n    return w < snap ? (w < (rail + snap) / 2 ? rail : snap) : w\n  }\n  const set = (w: number) => onWidth(held(w))\n  const down = (e: React.PointerEvent) => {\n    if (e.button !== 0) return\n    e.preventDefault()\n    const x0 = e.clientX\n    const from = width\n    setDragging(true)\n    const move = (m: PointerEvent) => set(from + m.clientX - x0)\n    const up = () => {\n      removeEventListener(\"pointermove\", move)\n      removeEventListener(\"pointerup\", up)\n      setDragging(false)\n    }\n    addEventListener(\"pointermove\", move)\n    addEventListener(\"pointerup\", up)\n  }\n  return (\n    <div\n      role=\"separator\"\n      tabIndex={0}\n      aria-orientation=\"vertical\"\n      aria-controls={controls}\n      aria-valuenow={Math.round(width)}\n      aria-valuemin={rail}\n      aria-valuemax={widest}\n      data-slot=\"pane-edge\"\n      className={cn(\n        \"group/edge relative z-10 flex w-px shrink-0 cursor-col-resize touch-none items-center justify-center bg-border outline-none after:absolute after:inset-y-0 after:-left-1.5 after:w-3\",\n        className,\n      )}\n      onPointerDown={down}\n      onKeyDown={(e) => {\n        if (e.key === \"ArrowLeft\" || e.key === \"ArrowRight\") {\n          e.preventDefault()\n          set(width + (e.key === \"ArrowLeft\" ? -8 : 8))\n        } else if (e.key === \"Enter\") set(width < snap ? open : rail)\n      }}\n    >\n      {/* The pill, as the sidebar's edge has it: under the pointer, darker while dragged, the ring's colour on focus. */}\n      <span\n        aria-hidden=\"true\"\n        className={cn(\n          \"pointer-events-none absolute h-8 w-[3px] rounded-full bg-muted-foreground/50 opacity-0 transition-opacity duration-150 group-hover/edge:opacity-100 group-focus-visible/edge:bg-ring group-focus-visible/edge:opacity-100\",\n          dragging && \"bg-muted-foreground/70 opacity-100\",\n        )}\n      />\n    </div>\n  )\n}\n\nexport { PaneEdge }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/pane-edge.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

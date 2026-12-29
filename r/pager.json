@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pager",
+  "title": "Pager",
+  "registryDependencies": [
+    "pagination"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/pager.tsx",
+      "content": "import * as React from \"react\"\n\nimport { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from \"@/components/ui/pagination\"\n\n/** The pages to show: the first, the last, the current and one either side of it, gaps as \"…\". */\nexport function pagesAround(page: number, pages: number): (number | \"…\")[] {\n  const keep = new Set([1, pages, page - 1, page, page + 1].filter((n) => n >= 1 && n <= pages))\n  const out: (number | \"…\")[] = []\n  let last = 0\n  for (const n of [...keep].sort((a, b) => a - b)) {\n    if (n - last > 1) out.push(\"…\")\n    out.push(n)\n    last = n\n  }\n  return out\n}\n\n/** Pages by number, with Previous and Next, on shadcn's Pagination. */\nfunction Pager({ page, pages, onPageChange, className }: { page: number; pages: number; onPageChange: (page: number) => void; className?: string }) {\n  const go = (n: number) => (e: React.MouseEvent) => {\n    e.preventDefault()\n    if (n >= 1 && n <= pages && n !== page) onPageChange(n)\n  }\n  return (\n    <Pagination className={className}>\n      <PaginationContent>\n        <PaginationItem>\n          <PaginationPrevious href=\"#\" onClick={go(page - 1)} aria-disabled={page <= 1} className={page <= 1 ? \"pointer-events-none opacity-50\" : undefined} />\n        </PaginationItem>\n        {pagesAround(page, pages).map((n, i) => (\n          <PaginationItem key={i}>\n            {n === \"…\" ? (\n              <PaginationEllipsis />\n            ) : (\n              <PaginationLink href=\"#\" isActive={n === page} onClick={go(n)} className=\"tabular-nums\">\n                {n}\n              </PaginationLink>\n            )}\n          </PaginationItem>\n        ))}\n        <PaginationItem>\n          <PaginationNext href=\"#\" onClick={go(page + 1)} aria-disabled={page >= pages} className={page >= pages ? \"pointer-events-none opacity-50\" : undefined} />\n        </PaginationItem>\n      </PaginationContent>\n    </Pagination>\n  )\n}\n\nexport { Pager }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/pager.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

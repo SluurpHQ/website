@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-input",
+  "title": "Number input",
+  "dependencies": [
+    "cn@^0.4.0",
+    "lucide-react@^1.52.0"
+  ],
+  "registryDependencies": [
+    "@sluurp/use-controllable"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/number-input.tsx",
+      "content": "import * as React from \"react\"\nimport { ChevronDownIcon, ChevronUpIcon } from \"lucide-react\"\nimport { cn } from \"cn\"\n\nimport { useControllable } from \"@/hooks/use-controllable\"\n\nconst tidy = (n: number) => Math.round(n * 1e4) / 1e4\n\n/**\n * A number, typed or stepped: the arrows beside it, ↑ ↓ (Shift for ten), or the wheel while it has focus. Kept\n * between `min` and `max`. `NaN` is no number yet: the field shows `placeholder`, and a step starts from it.\n */\nfunction NumberInput({\n  value,\n  defaultValue = 0,\n  onValueChange,\n  min,\n  max,\n  step = 1,\n  placeholder,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"input\">, \"value\" | \"defaultValue\" | \"min\" | \"max\" | \"step\"> & {\n  value?: number\n  defaultValue?: number\n  onValueChange?: (value: number) => void\n  min?: number\n  max?: number\n  step?: number\n}) {\n  const [current, setCurrent] = useControllable(value, defaultValue, onValueChange)\n  const input = React.useRef<HTMLInputElement>(null)\n  const commit = (n: number) => Number.isFinite(n) && setCurrent(tidy(Math.min(max ?? Infinity, Math.max(min ?? -Infinity, n))))\n  const by = (k: number) => commit((Number.isFinite(current) ? current : parseFloat(placeholder ?? \"\") || 0) + k * step)\n  const by$ = React.useRef(by)\n  by$.current = by\n  React.useEffect(() => {\n    const el = input.current!\n    // The wheel steps it while it has focus; elsewhere the page scrolls.\n    const wheel = (e: WheelEvent) => {\n      if (document.activeElement !== el) return\n      e.preventDefault()\n      by$.current(e.deltaY < 0 ? 1 : -1)\n    }\n    el.addEventListener(\"wheel\", wheel, { passive: false })\n    return () => el.removeEventListener(\"wheel\", wheel)\n  }, [])\n  const arrow = (up: boolean) => (\n    <button\n      type=\"button\"\n      tabIndex={-1}\n      aria-label={up ? \"Increase\" : \"Decrease\"}\n      className=\"flex w-6 flex-1 items-center justify-center text-muted-foreground hover:bg-accent hover:text-foreground\"\n      onPointerDown={(e) => e.preventDefault()}\n      onClick={() => by(up ? 1 : -1)}\n    >\n      {up ? <ChevronUpIcon className=\"size-3\" /> : <ChevronDownIcon className=\"size-3\" />}\n    </button>\n  )\n  return (\n    <div data-slot=\"number-input\" className={cn(\"relative flex h-8 w-full min-w-0\", className)}>\n      <input\n        ref={input}\n        type=\"text\"\n        inputMode=\"decimal\"\n        placeholder={placeholder}\n        value={Number.isFinite(current) ? String(tidy(current)) : \"\"}\n        className=\"h-full w-full min-w-0 rounded-lg border border-input bg-transparent py-1 pr-7 pl-2.5 text-base tabular-nums transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm dark:bg-input/30\"\n        onChange={(e) => {\n          const text = e.target.value.trim()\n          if (text === \"\" && placeholder !== undefined) setCurrent(NaN)\n          else if (text !== \"\" && text !== \"-\") commit(Number(text))\n        }}\n        onKeyDown={(e) => {\n          if (e.key !== \"ArrowUp\" && e.key !== \"ArrowDown\") return\n          e.preventDefault()\n          by((e.key === \"ArrowUp\" ? 1 : -1) * (e.shiftKey ? 10 : 1))\n        }}\n        {...props}\n      />\n      <span className=\"absolute inset-y-px right-px flex flex-col overflow-hidden rounded-r-[calc(var(--radius-lg)-1px)] border-l border-input\">\n        {arrow(true)}\n        <span className=\"border-t border-input\" />\n        {arrow(false)}\n      </span>\n    </div>\n  )\n}\n\nexport { NumberInput }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/number-input.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

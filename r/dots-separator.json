@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dots-separator",
+  "title": "Dots separator",
+  "dependencies": [
+    "cn@^0.4.0"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/dots-separator.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"cn\"\n\n/**\n * A quiet break between groups in a bar: three small dots, the middle one lit. Vertical by default, between a\n * sidebar's button and where you are; horizontal between stacked groups.\n */\nfunction DotsSeparator({\n  orientation = \"vertical\",\n  className,\n  ...props\n}: React.ComponentProps<\"div\"> & { orientation?: \"vertical\" | \"horizontal\" }) {\n  const dot = (lit: boolean) => (\n    <span className={cn(\"size-[3px] rounded-full\", lit ? \"bg-current opacity-70 shadow-[0_0_4px_currentColor]\" : \"bg-current opacity-30\")} />\n  )\n  return (\n    <div\n      role=\"none\"\n      data-slot=\"dots-separator\"\n      data-orientation={orientation}\n      className={cn(\"flex shrink-0 items-center justify-center gap-[3px] text-muted-foreground\", orientation === \"vertical\" ? \"flex-col px-1.5\" : \"py-1.5\", className)}\n      {...props}\n    >\n      {dot(false)}\n      {dot(true)}\n      {dot(false)}\n    </div>\n  )\n}\n\nexport { DotsSeparator }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/dots-separator.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

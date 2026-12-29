@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker",
+  "title": "Date picker",
+  "dependencies": [
+    "cn@^0.4.0",
+    "lucide-react@^1.52.0",
+    "react-day-picker@^10.0.2"
+  ],
+  "registryDependencies": [
+    "@sluurp/use-controllable",
+    "@sluurp/words",
+    "button",
+    "calendar",
+    "popover"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/date-picker.tsx",
+      "content": "import * as React from \"react\"\nimport { CalendarIcon } from \"lucide-react\"\nimport type { DateRange } from \"react-day-picker\"\nimport { cn } from \"cn\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Calendar } from \"@/components/ui/calendar\"\nimport { Popover, PopoverContent, PopoverTrigger } from \"@/components/ui/popover\"\nimport { useControllable } from \"@/hooks/use-controllable\"\nimport { word } from \"@/lib/words\"\n\ntype Common = {\n  placeholder?: string\n  /** How a date is written: anything `Intl.DateTimeFormat` takes. */\n  format?: Intl.DateTimeFormatOptions\n  locale?: string\n  align?: \"start\" | \"center\" | \"end\"\n  id?: string\n  className?: string\n}\n\nconst said = (date: Date, locale: string | undefined, format: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, format).format(date)\n\n/** A date, chosen on a calendar that opens from a button showing it. */\nfunction DatePicker({\n  value,\n  defaultValue = null,\n  onValueChange,\n  placeholder = word(\"pick-date\"),\n  format = { dateStyle: \"long\" },\n  locale,\n  align = \"start\",\n  id,\n  className,\n}: Common & { value?: Date | null; defaultValue?: Date | null; onValueChange?: (date: Date | null) => void }) {\n  const [date, setDate] = useControllable(value, defaultValue, onValueChange)\n  const [open, setOpen] = React.useState(false)\n  return (\n    <Popover open={open} onOpenChange={setOpen}>\n      <PopoverTrigger\n        render={\n          <Button id={id} variant=\"outline\" className={cn(\"w-60 max-w-full min-w-0 justify-start text-left font-normal\", !date && \"text-muted-foreground\", className)} />\n        }\n      >\n        <CalendarIcon />\n        <span className=\"truncate\">{date ? said(date, locale, format) : placeholder}</span>\n      </PopoverTrigger>\n      <PopoverContent className=\"w-auto p-0\" align={align}>\n        <Calendar\n          mode=\"single\"\n          selected={date ?? undefined}\n          defaultMonth={date ?? undefined}\n          onSelect={(next) => {\n            setDate(next ?? null)\n            setOpen(false)\n          }}\n        />\n      </PopoverContent>\n    </Popover>\n  )\n}\n\n/** A range of dates, from and to, chosen on a calendar (two months side by side from `sm` up). */\nfunction DateRangePicker({\n  value,\n  defaultValue,\n  onValueChange,\n  placeholder = word(\"pick-range\"),\n  format = { dateStyle: \"medium\" },\n  locale,\n  align = \"start\",\n  id,\n  className,\n}: Common & { value?: DateRange; defaultValue?: DateRange; onValueChange?: (range: DateRange | undefined) => void }) {\n  const [range, setRange] = useControllable<DateRange | undefined>(value, defaultValue, onValueChange)\n  const [open, setOpen] = React.useState(false)\n  const wide = React.useSyncExternalStore(\n    (changed) => {\n      const query = matchMedia(\"(min-width: 640px)\")\n      query.addEventListener(\"change\", changed)\n      return () => query.removeEventListener(\"change\", changed)\n    },\n    () => matchMedia(\"(min-width: 640px)\").matches,\n    () => false,\n  )\n  const label = !range?.from ? placeholder : `${said(range.from, locale, format)} – ${range.to ? said(range.to, locale, format) : \"…\"}`\n  return (\n    <Popover open={open} onOpenChange={setOpen}>\n      <PopoverTrigger\n        render={\n          <Button id={id} variant=\"outline\" className={cn(\"w-75 max-w-full min-w-0 justify-start text-left font-normal\", !range?.from && \"text-muted-foreground\", className)} />\n        }\n      >\n        <CalendarIcon />\n        <span className=\"truncate\">{label}</span>\n      </PopoverTrigger>\n      <PopoverContent className=\"w-auto p-0\" align={align}>\n        <Calendar\n          mode=\"range\"\n          selected={range}\n          defaultMonth={range?.from}\n          numberOfMonths={wide ? 2 : 1}\n          onSelect={(next) => {\n            setRange(next)\n            if (next?.from && next.to && next.from.getTime() !== next.to.getTime()) setOpen(false)\n          }}\n        />\n      </PopoverContent>\n    </Popover>\n  )\n}\n\nexport { DatePicker, DateRangePicker, type DateRange }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/date-picker.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

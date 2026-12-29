@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "swipe-row",
+  "title": "Swipe row",
+  "dependencies": [
+    "cn@^0.4.0"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/swipe-row.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"cn\"\n\nexport type SwipeAction = { label: string; destructive?: boolean; onAction: () => void }\n\nconst WIDTH = 76\n\n/**\n * A row that swipes left on a touch screen to show its quick actions behind it, as a mail app's rows do. Tapping an\n * action does it and closes the row. With a mouse, nothing moves: the row's own buttons do the same things.\n */\nfunction SwipeRow({ actions, className, children, ...props }: React.ComponentProps<\"div\"> & { actions: SwipeAction[] }) {\n  const front = React.useRef<HTMLDivElement>(null)\n  const [open, setOpen] = React.useState(false)\n  const width = WIDTH * actions.length\n\n  const place = (x: number, animate: boolean) => {\n    const el = front.current\n    if (!el) return\n    el.style.transition = animate ? \"transform 180ms ease-out\" : \"none\"\n    el.style.transform = x ? `translateX(${x}px)` : \"\"\n  }\n  const close = () => {\n    setOpen(false)\n    place(0, true)\n  }\n\n  const down = (e: React.PointerEvent) => {\n    if (e.pointerType !== \"touch\" || !actions.length) return\n    const [x0, y0] = [e.clientX, e.clientY]\n    const from = open ? -width : 0\n    let sideways: boolean | null = null\n    const move = (m: PointerEvent) => {\n      const dx = m.clientX - x0\n      const dy = m.clientY - y0\n      sideways ??= Math.abs(dx) > 6 ? Math.abs(dx) > Math.abs(dy) : Math.abs(dy) > 6 ? false : null\n      if (sideways) place(Math.max(-width - 24, Math.min(0, from + dx)), false)\n    }\n    const up = (u: PointerEvent) => {\n      removeEventListener(\"pointermove\", move)\n      removeEventListener(\"pointerup\", up)\n      removeEventListener(\"pointercancel\", up)\n      if (!sideways) return\n      const opened = from + u.clientX - x0 < -width / 2\n      setOpen(opened)\n      place(opened ? -width : 0, true)\n      // The finger lifting is not a tap on the row.\n      addEventListener(\"click\", (c) => (c.preventDefault(), c.stopPropagation()), { capture: true, once: true })\n    }\n    addEventListener(\"pointermove\", move)\n    addEventListener(\"pointerup\", up)\n    addEventListener(\"pointercancel\", up)\n  }\n\n  return (\n    <div data-slot=\"swipe-row\" className={cn(\"relative overflow-hidden\", className)} {...props}>\n      {actions.length > 0 && (\n        <div className=\"absolute inset-y-0 right-0 flex\" aria-hidden={!open}>\n          {actions.map((a) => (\n            <button\n              key={a.label}\n              type=\"button\"\n              tabIndex={open ? 0 : -1}\n              className={cn(\"w-[76px] text-[13px] font-medium\", a.destructive ? \"bg-destructive text-white\" : \"bg-primary text-primary-foreground\")}\n              onClick={(e) => {\n                e.stopPropagation()\n                close()\n                a.onAction()\n              }}\n            >\n              {a.label}\n            </button>\n          ))}\n        </div>\n      )}\n      <div ref={front} className=\"relative touch-pan-y bg-background\" onPointerDown={down}>\n        {children}\n      </div>\n    </div>\n  )\n}\n\nexport { SwipeRow }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/swipe-row.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-dialog",
+  "title": "Form dialog",
+  "registryDependencies": [
+    "button",
+    "dialog"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/form-dialog.tsx",
+      "content": "import * as React from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from \"@/components/ui/dialog\"\n\n/**\n * A form in a dialog, with Cancel and Save. Enter in a field saves too. `onSave` returning `false` keeps it open;\n * a throw keeps it open and goes to `onError`. Save waits for a save in progress, and for `ready` (a name typed to confirm).\n */\nfunction FormDialog({\n  open,\n  defaultOpen = true,\n  onOpenChange,\n  title,\n  description,\n  children,\n  onSave,\n  onError = console.error,\n  saveLabel = \"Save\",\n  cancelLabel = \"Cancel\",\n  ready = true,\n  className = \"sm:max-w-xl\",\n}: {\n  open?: boolean\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n  title: React.ReactNode\n  description?: React.ReactNode\n  children: React.ReactNode\n  onSave: () => unknown\n  onError?: (error: unknown) => void\n  saveLabel?: React.ReactNode\n  cancelLabel?: React.ReactNode\n  /** Whether Save may be pressed yet. */\n  ready?: boolean\n  className?: string\n}) {\n  const [own, setOwn] = React.useState(defaultOpen)\n  const shown = open ?? own\n  const setShown = (next: boolean) => {\n    if (open === undefined) setOwn(next)\n    onOpenChange?.(next)\n  }\n  const [busy, setBusy] = React.useState(false)\n  const save = async (e?: React.FormEvent) => {\n    e?.preventDefault()\n    if (busy || !ready) return\n    setBusy(true)\n    try {\n      if ((await onSave()) !== false) setShown(false)\n    } catch (error) {\n      onError(error)\n    } finally {\n      setBusy(false)\n    }\n  }\n  return (\n    <Dialog open={shown} onOpenChange={setShown}>\n      <DialogContent className={className}>\n        <DialogHeader>\n          <DialogTitle>{title}</DialogTitle>\n          {description && <DialogDescription>{description}</DialogDescription>}\n        </DialogHeader>\n        <form onSubmit={save} className=\"flex flex-col gap-4\">\n          {children}\n          <button type=\"submit\" hidden />\n        </form>\n        <DialogFooter>\n          <Button variant=\"ghost\" onClick={() => setShown(false)}>\n            {cancelLabel}\n          </Button>\n          <Button disabled={busy || !ready} onClick={() => save()}>\n            {saveLabel}\n          </Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  )\n}\n\nexport { FormDialog }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/form-dialog.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

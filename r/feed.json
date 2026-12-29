@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feed",
+  "title": "Feed",
+  "dependencies": [
+    "cn@^0.4.0"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/feed.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\ntype FeedItem = {\n  /** Who did it, first in the line, in bold. */\n  who?: React.ReactNode\n  what: React.ReactNode\n  /** When, as it should read: \"2h\", \"Yesterday\". */\n  when?: React.ReactNode\n  /** In its dot: an icon or an Avatar; a small dot without one. */\n  icon?: React.ReactNode\n  /** A few words under the line, set apart. */\n  note?: React.ReactNode\n}\n\n/** What happened, newest first, joined by a line. */\nfunction Feed({ items = [], className, ...props }: React.ComponentProps<\"ul\"> & { items?: FeedItem[] }) {\n  return (\n    <ul role=\"list\" data-slot=\"feed\" className={cn(\"grid\", className)} {...props}>\n      {items.map((item, i) => (\n        <li key={i} className=\"relative flex gap-3 pb-6 last:pb-0\">\n          {i < items.length - 1 && <span aria-hidden=\"true\" className=\"absolute top-8 bottom-0 left-4 w-px -translate-x-1/2 bg-border\" />}\n          <span className=\"relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground ring-4 ring-background [&_svg]:size-4\">\n            {item.icon ?? <span className=\"size-1.5 rounded-full bg-muted-foreground/60\" />}\n          </span>\n          <div className=\"min-w-0 flex-1 pt-1.5\">\n            <div className=\"flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 text-sm\">\n              <p className=\"text-muted-foreground\">\n                {item.who && <span className=\"font-medium text-foreground\">{item.who} </span>}\n                {item.what}\n              </p>\n              {item.when && <time className=\"shrink-0 text-xs text-muted-foreground tabular-nums\">{item.when}</time>}\n            </div>\n            {item.note && <p className=\"mt-2 rounded-lg border px-3 py-2 text-sm text-muted-foreground\">{item.note}</p>}\n          </div>\n        </li>\n      ))}\n    </ul>\n  )\n}\n\nexport { Feed, type FeedItem }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/feed.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

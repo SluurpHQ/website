@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet-store",
+  "title": "Sheet store",
+  "dependencies": [
+    "@sluurp/client"
+  ],
+  "registryDependencies": [
+    "@sluurp/sheet"
+  ],
+  "files": [
+    {
+      "path": "lib/sheet-store.ts",
+      "content": "// A spreadsheet kept in a collection: a row a cell (and one for the sheet's shape), live for everybody, kept in\n// this browser too.\nimport { Sluurp } from \"@sluurp/client\"\nimport { live, liveRow } from \"@sluurp/client/sync\"\nimport type { SheetCell, SheetShape, SheetStore } from \"@/lib/sheet\"\n\ntype Row = SheetCell & { id: string; sheet: string; ref: string } & Record<string, unknown>\n\nexport interface CollectionSheetStore extends SheetStore {\n  /** The rows have come from the server, or were kept here from last time. */\n  ready: () => boolean\n}\n\n/** The sheet `sheet` in `collection` (fields: sheet, ref, formula, bold, format, renderer). */\nexport function sheetStore(collection: string, sheet: string, client: Sluurp = new Sluurp()): CollectionSheetStore {\n  const cells = client.collection(collection)\n  const SHAPE = \"@shape\"\n  // A row's id from its sheet and reference: `demo`, `A1` → `demoa1000000000`.\n  const idOf = (ref: string) => `${sheet}${ref === SHAPE ? \"shape\" : ref}`.toLowerCase().padEnd(15, \"0\").slice(0, 15)\n  const all = live<Row>(cells as never, { filter: `sheet = \"${sheet}\"`, keep: true })\n  const rows = new Map<string, () => Row | undefined>()\n  const rowOf = (ref: string) => {\n    let row = rows.get(ref)\n    if (!row) rows.set(ref, (row = liveRow<Row>(cells as never, idOf(ref))))\n    return row\n  }\n  const shapeRow = rowOf(SHAPE)\n  const put = (ref: string, patch: Partial<Row>) => {\n    const id = idOf(ref)\n    const done = rowOf(ref)() ? cells.update(id, patch) : cells.create({ id, sheet, ref, formula: \"\", ...patch })\n    done.catch((e: unknown) => console.error(e))\n  }\n  return {\n    ready: () => all.ready() || all().length > 0,\n    shape: () => {\n      try {\n        const f = shapeRow()?.formula\n        return f ? (JSON.parse(f) as SheetShape) : undefined\n      } catch {\n        return undefined\n      }\n    },\n    setShape: (shape) => put(SHAPE, { formula: JSON.stringify(shape) }),\n    cell: (ref) => rowOf(ref),\n    write: (ref, patch) => put(ref, patch),\n  }\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

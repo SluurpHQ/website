@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tip",
+  "title": "Tip",
+  "registryDependencies": [
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/tip.tsx",
+      "content": "import * as React from \"react\"\n\nimport { Tooltip, TooltipContent, TooltipTrigger } from \"@/components/ui/tooltip\"\n\n/** A tooltip on one element, in one line: `<Tip label=\"Zoom in\"><Button …/></Tip>`. With no label, the element alone. */\nfunction Tip({ label, side, children }: { label: React.ReactNode; side?: \"top\" | \"right\" | \"bottom\" | \"left\"; children: React.ReactElement }) {\n  if (label === null || label === undefined || label === false || label === \"\") return children\n  return (\n    <Tooltip>\n      <TooltipTrigger render={children} />\n      <TooltipContent side={side}>{label}</TooltipContent>\n    </Tooltip>\n  )\n}\n\nexport { Tip }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/tip.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

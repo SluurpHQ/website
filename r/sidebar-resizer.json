@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-resizer",
+  "title": "Sidebar resizer",
+  "dependencies": [
+    "@sluurp/react",
+    "cn@^0.4.0"
+  ],
+  "registryDependencies": [
+    "@sluurp/remembered",
+    "@sluurp/tip",
+    "sidebar"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/sidebar-resizer.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { useSignal } from \"@sluurp/react\"\n\nimport { cn } from \"cn\"\nimport { useSidebar } from \"@/components/ui/sidebar\"\nimport { remembered } from \"@/lib/remembered\"\nimport { Tip } from \"@/components/sluurp/tip\"\n\nconst NARROWEST = 200\nconst WIDEST = 480\n/** Dragged narrower than this, the sidebar folds to its rail of icons. */\nconst FOLD = 150\n\nconst width = remembered(\"sluurp.sidebar.width\", 256)\n\n/**\n * The sidebar's edge, to drag: wider or narrower, kept where it was left; dragged past a name's worth it folds to its\n * rail of icons, and dragged out again it opens. A click without a drag folds and opens it, as shadcn's rail does.\n * Put inside `<Sidebar>` in place of `<SidebarRail>`; the width is set on the provider's wrapper.\n */\nfunction SidebarResizer({ className }: { className?: string }) {\n  const { state, setOpen, isMobile, toggleSidebar } = useSidebar()\n  const [w, setW] = useSignal(width)\n  const [dragging, setDragging] = React.useState(false)\n  const edge = React.useRef<HTMLButtonElement>(null)\n\n  // The width, on the wrapper the shadcn sidebar reads `--sidebar-width` from.\n  React.useEffect(() => {\n    edge.current?.closest<HTMLElement>(\"[data-slot=sidebar-wrapper]\")?.style.setProperty(\"--sidebar-width\", `${w}px`)\n  }, [w])\n\n  const down = (e: React.PointerEvent) => {\n    if (e.button !== 0 || isMobile) return\n    e.preventDefault()\n    const x0 = e.clientX\n    const from = state === \"collapsed\" ? 0 : w\n    const wrapper = edge.current?.closest<HTMLElement>(\"[data-slot=sidebar-wrapper]\")\n    // Followed at once: the sidebar's own width transition would trail the pointer.\n    const still = wrapper ? [...wrapper.querySelectorAll<HTMLElement>(\"[data-slot=sidebar-gap], [data-slot=sidebar-container]\")] : []\n    let moved = false\n    const move = (m: PointerEvent) => {\n      const dx = m.clientX - x0\n      if (!moved && Math.abs(dx) < 4) return\n      if (!moved) {\n        for (const el of still) el.style.transition = \"none\"\n        setDragging(true)\n      }\n      moved = true\n      const next = from + dx\n      if (next < FOLD) return setOpen(false)\n      setOpen(true)\n      setW(Math.round(Math.min(WIDEST, Math.max(NARROWEST, next))))\n    }\n    const up = () => {\n      removeEventListener(\"pointermove\", move)\n      removeEventListener(\"pointerup\", up)\n      for (const el of still) el.style.transition = \"\"\n      setDragging(false)\n      if (!moved) toggleSidebar()\n    }\n    addEventListener(\"pointermove\", move)\n    addEventListener(\"pointerup\", up)\n  }\n\n  return (\n    <Tip label=\"Resize\" side=\"right\">\n    <button\n      ref={edge}\n      type=\"button\"\n      data-sidebar=\"rail\"\n      data-slot=\"sidebar-rail\"\n      aria-label=\"Resize the sidebar\"\n      tabIndex={-1}\n      onPointerDown={down}\n      onKeyDown={(e) => {\n        if (e.key === \"ArrowLeft\" || e.key === \"ArrowRight\") setW(Math.min(WIDEST, Math.max(NARROWEST, w + (e.key === \"ArrowLeft\" ? -16 : 16))))\n      }}\n      className={cn(\n        \"group/resizer absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 cursor-col-resize items-center justify-center outline-none group-data-[side=left]:-right-4 group-data-[side=right]:left-0 sm:flex\",\n        className,\n      )}\n    >\n      {/* The pill: under the pointer, darker while dragged, in the ring's colour on keyboard focus. */}\n      <span\n        aria-hidden=\"true\"\n        className={cn(\n          \"pointer-events-none h-8 w-[3px] rounded-full bg-muted-foreground/50 opacity-0 transition-opacity duration-150 group-hover/resizer:opacity-100 group-focus-visible/resizer:bg-ring group-focus-visible/resizer:opacity-100\",\n          dragging && \"bg-muted-foreground/70 opacity-100\",\n        )}\n      />\n    </button>\n    </Tip>\n  )\n}\n\nexport { SidebarResizer }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/sidebar-resizer.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

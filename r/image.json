@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image",
+  "title": "Image",
+  "dependencies": [
+    "@sluurp/client",
+    "cn@^0.4.0"
+  ],
+  "files": [
+    {
+      "path": "components/sluurp/image.tsx",
+      "content": "import * as React from \"react\"\nimport type { CollectionClient } from \"@sluurp/client\"\nimport { cn } from \"cn\"\n\nconst WIDTHS = [400, 800, 1200, 1600]\n\n/**\n * A stored picture at the size it is shown: a record's file field as an image with a `srcset` of widths (or\n * cropped to `width` × `height` when both are given), lazy, decoded off the main thread, with the faint inner\n * edge a picture should have. `alt` is required: `\"\"` for one that only decorates.\n */\nfunction Image({\n  from,\n  id,\n  field,\n  src,\n  alt,\n  width,\n  height,\n  fit = \"cover\",\n  format,\n  quality,\n  widths = WIDTHS,\n  sizes,\n  loading = \"lazy\",\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"img\">, \"src\" | \"alt\" | \"width\" | \"height\"> & {\n  /** The collection the file is in (`client.collection(\"posts\")`). */\n  from?: CollectionClient\n  id?: string\n  field?: string\n  /** A plain URL instead, for a picture not stored as a file. */\n  src?: string\n  alt: string\n  width?: number\n  height?: number\n  fit?: \"cover\" | \"contain\"\n  format?: string\n  quality?: number\n  widths?: number[]\n  sizes?: string\n}) {\n  const transform = { fit, format, q: quality } as Record<string, unknown>\n  const url = src ?? from!.fileUrl(id!, field!, { ...transform, w: width, h: height } as never)\n  const set = src || (width && height) ? undefined : from!.srcset(id!, field!, widths, transform as never)\n  return (\n    <img\n      data-slot=\"image\"\n      src={url}\n      alt={alt}\n      srcSet={set}\n      sizes={sizes}\n      width={width}\n      height={height}\n      loading={loading}\n      decoding=\"async\"\n      className={cn(\"outline -outline-offset-1 outline-black/8 dark:outline-white/8\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Image }\n",
+      "type": "registry:component",
+      "target": "components/sluurp/image.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

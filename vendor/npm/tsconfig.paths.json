@@ -1,0 +1,57 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@chenglou/pretext": [
+        "./@chenglou/pretext@0.0.9/dist/layout.d.ts"
+      ],
+      "@chenglou/pretext/*": [
+        "./@chenglou/pretext@0.0.9/*"
+      ],
+      "@chenglou/pretext/rich-inline": [
+        "./@chenglou/pretext@0.0.9/dist/rich-inline.d.ts"
+      ],
+      "d3-dispatch": [
+        "./@types/d3-dispatch@3.0.7/index.d.ts"
+      ],
+      "d3-dispatch/*": [
+        "./@types/d3-dispatch@3.0.7/*"
+      ],
+      "d3-force": [
+        "./@types/d3-force@3.0.10/index.d.ts"
+      ],
+      "d3-force/*": [
+        "./@types/d3-force@3.0.10/*"
+      ],
+      "d3-quadtree": [
+        "./@types/d3-quadtree@3.0.6/index.d.ts"
+      ],
+      "d3-quadtree/*": [
+        "./@types/d3-quadtree@3.0.6/*"
+      ],
+      "d3-timer": [
+        "./@types/d3-timer@3.0.2/index.d.ts"
+      ],
+      "d3-timer/*": [
+        "./@types/d3-timer@3.0.2/*"
+      ],
+      "hyphen": [
+        "./@types/hyphen@1.14.0/index.d.ts"
+      ],
+      "hyphen/*": [
+        "./@types/hyphen@1.14.0/*"
+      ],
+      "roughjs": [
+        "./roughjs@4.6.6/bin/rough.d.ts"
+      ],
+      "roughjs/*": [
+        "./roughjs@4.6.6/*"
+      ],
+      "temml": [
+        "./temml@0.13.5/dist/temml.d.ts"
+      ],
+      "temml/*": [
+        "./temml@0.13.5/*"
+      ]
+    }
+  }
+}
